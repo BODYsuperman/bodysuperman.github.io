@@ -80,6 +80,7 @@ follow_me:
   welcome: 欢迎关注我的其它发布渠道
 accessibility:
   nav_toggle: 切换导航栏
+  lang_switcher: 切换语言
   prev_page: 上一页
   next_page: 下一页
 symbols_count_time:

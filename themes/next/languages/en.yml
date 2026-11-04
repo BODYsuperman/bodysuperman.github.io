@@ -95,6 +95,7 @@ follow_me:
 
 accessibility:
   nav_toggle: Toggle navigation bar
+  lang_switcher: Change language
   prev_page: Previous page
   next_page: Next page
 
