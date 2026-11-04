@@ -119,10 +119,14 @@
 
 
   <div class="site-lang-switcher">
-    <span class="lang-item lang-current">English</span>
-      <a class="lang-item lang-link" href="/zh-CN/2025/05/03/Hexo-Blog-Multi-Device-Synchronization-and-Management-Guide-Based-on-Git-Branch-Strategy/" rel="section" title="简体中文">
-        <i class="fa fa-language"></i> 简体中文
-      </a>
+    <button type="button" class="lang-button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">
+      <i class="fa fa-language"></i>
+      <i class="fa fa-angle-down lang-chevron"></i>
+    </button>
+    <div class="lang-menu">
+      <p class="lang-menu-title">English</p>
+        <a class="lang-menu-link" href="/zh-CN/2025/05/03/Hexo-Blog-Multi-Device-Synchronization-and-Management-Guide-Based-on-Git-Branch-Strategy/" rel="section">简体中文</a>
+    </div>
   </div>
 
 
@@ -460,8 +464,8 @@
       <i class="fa fa-chevron-left"></i> 基于 Git 分支策略的 Hexo 博客多设备同步与管理指南
     </a></div>
       <div class="post-nav-item">
-    <a href="/zh-CN/2025/10/19/CS229-Notes-Part-1-Mathematical-Basics-of-Linear-Regression-%E2%80%94-From-Model-Formulation-to-Gradient-Descent/" rel="next" title="CS229 笔记（一）：线性回归的数学基础 — 从模型构建到梯度下降">
-      CS229 笔记（一）：线性回归的数学基础 — 从模型构建到梯度下降 <i class="fa fa-chevron-right"></i>
+    <a href="/2025/10/19/CS229-Notes-Part-1-Mathematical-Basics-of-Linear-Regression-%E2%80%94-From-Model-Formulation-to-Gradient-Descent/" rel="next" title="CS229 Notes (Part 1): Mathematical Basics of Linear Regression — From Model Formulation to Gradient Descent">
+      CS229 Notes (Part 1): Mathematical Basics of Linear Regression — From Model Formulation to Gradient Descent <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -726,6 +730,22 @@ NexT.utils.loadComments(document.querySelector('#gitalk-container'), () => {
     gitalk.render('gitalk-container');
   }, window.Gitalk);
 });
+</script>
+<script>
+  // Language switcher flyout: click to toggle (desktop hover handled in CSS),
+  // click outside to close.
+  document.querySelectorAll('.site-lang-switcher').forEach(switcher => {
+    const button = switcher.querySelector('.lang-button');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = switcher.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      switcher.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    });
+  });
 </script>
 
 

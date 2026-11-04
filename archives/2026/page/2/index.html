@@ -264,8 +264,8 @@
       </div>
 
       <div class="post-title">
-          <a class="post-title-link" href="/2026/06/10/Building-AI-Agents-From-Context-to-Memory/" itemprop="url">
-            <span itemprop="name">Building AI Agents: From Context to Memory</span>
+          <a class="post-title-link" href="/zh-CN/2026/06/10/Building-AI-Agents-From-Context-to-Memory/" itemprop="url">
+            <span itemprop="name">构建 AI Agent：从上下文到记忆</span>
           </a>
       </div>
 
@@ -284,28 +284,8 @@
       </div>
 
       <div class="post-title">
-          <a class="post-title-link" href="/zh-CN/2026/06/10/Building-AI-Agents-From-Context-to-Memory/" itemprop="url">
-            <span itemprop="name">构建 AI Agent：从上下文到记忆</span>
-          </a>
-      </div>
-
-    </header>
-  </article>
-
-  <article itemscope itemtype="http://schema.org/Article">
-    <header class="post-header">
-
-      <div class="post-meta">
-        <time itemprop="dateCreated"
-              datetime="2026-05-18T12:00:00+08:00"
-              content="2026-05-18">
-          05-18
-        </time>
-      </div>
-
-      <div class="post-title">
-          <a class="post-title-link" href="/2026/05/18/LangChain-Runtime-Middleware-Core-Principles-and-more/" itemprop="url">
-            <span itemprop="name">LangChain Runtime & Middleware: Core Principles and Practical Guide</span>
+          <a class="post-title-link" href="/2026/06/10/Building-AI-Agents-From-Context-to-Memory/" itemprop="url">
+            <span itemprop="name">Building AI Agents: From Context to Memory</span>
           </a>
       </div>
 
@@ -326,6 +306,26 @@
       <div class="post-title">
           <a class="post-title-link" href="/zh-CN/2026/05/18/LangChain-Runtime-Middleware-Core-Principles-and-more/" itemprop="url">
             <span itemprop="name">LangChain 运行时与中间件：核心原则与实践指南</span>
+          </a>
+      </div>
+
+    </header>
+  </article>
+
+  <article itemscope itemtype="http://schema.org/Article">
+    <header class="post-header">
+
+      <div class="post-meta">
+        <time itemprop="dateCreated"
+              datetime="2026-05-18T12:00:00+08:00"
+              content="2026-05-18">
+          05-18
+        </time>
+      </div>
+
+      <div class="post-title">
+          <a class="post-title-link" href="/2026/05/18/LangChain-Runtime-Middleware-Core-Principles-and-more/" itemprop="url">
+            <span itemprop="name">LangChain Runtime & Middleware: Core Principles and Practical Guide</span>
           </a>
       </div>
 
@@ -654,6 +654,22 @@
 
   
 
+<script>
+  // Language switcher flyout: click to toggle (desktop hover handled in CSS),
+  // click outside to close.
+  document.querySelectorAll('.site-lang-switcher').forEach(switcher => {
+    const button = switcher.querySelector('.lang-button');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = switcher.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      switcher.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
 
 
 </body>

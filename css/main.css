@@ -1194,7 +1194,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #5941ff;
+  background: #79a793;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -2668,30 +2668,72 @@ copy.bg_content {
   width: 100%;
 }
 .site-lang-switcher {
+  position: relative;
+  z-index: 1300;
   display: flex;
   justify-content: center;
+  padding: 4px 0;
+}
+.site-lang-switcher .lang-button {
+  display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 0 8px;
-  font-size: 13px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #666;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, background 0.2s ease-in-out;
 }
-.site-lang-switcher .lang-item {
-  padding: 2px 12px;
-  border: 1px solid #ccc;
-  border-radius: 14px;
-  line-height: 1.8;
+.site-lang-switcher .lang-button:hover {
+  background: rgba(0,0,0,0.06);
+  color: #222;
 }
-.site-lang-switcher .lang-current {
-  background: #666;
-  border-color: #666;
-  color: #fff;
+.site-lang-switcher .lang-button .lang-chevron {
+  font-size: 14px;
 }
-.site-lang-switcher .lang-link {
+.site-lang-switcher .lang-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  min-width: 150px;
+  padding: 6px 0;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.15s ease-in-out, transform 0.15s ease-in-out, visibility 0.15s;
+}
+.site-lang-switcher:hover .lang-menu,
+.site-lang-switcher:focus-within .lang-menu,
+.site-lang-switcher.open .lang-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.site-lang-switcher .lang-menu-title {
+  margin: 0;
+  padding: 4px 16px 6px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #999;
+  font-size: 12px;
+}
+.site-lang-switcher .lang-menu-link {
+  display: block;
+  padding: 8px 18px;
+  border-bottom: none;
   color: #555;
-  transition: all 0.2s ease-in-out;
+  font-size: 14px;
+  line-height: 1.6;
+  transition: background 0.2s ease-in-out, color 0.2s ease-in-out;
 }
-.site-lang-switcher .lang-link:hover {
-  background: #222;
-  border-color: #222;
-  color: #fff;
+.site-lang-switcher .lang-menu-link:hover {
+  border-bottom: none;
+  background: rgba(0,0,0,0.05);
+  color: #222;
 }

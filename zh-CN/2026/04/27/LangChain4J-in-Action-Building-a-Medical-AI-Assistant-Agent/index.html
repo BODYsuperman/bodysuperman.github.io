@@ -125,10 +125,14 @@
 
 
   <div class="site-lang-switcher">
-    <span class="lang-item lang-current">简体中文</span>
-      <a class="lang-item lang-link" href="/2026/04/27/LangChain4J-in-Action-Building-a-Medical-AI-Assistant-Agent/" rel="section" title="English">
-        <i class="fa fa-language"></i> English
-      </a>
+    <button type="button" class="lang-button" aria-haspopup="true" aria-expanded="false" aria-label="切换语言">
+      <i class="fa fa-language"></i>
+      <i class="fa fa-angle-down lang-chevron"></i>
+    </button>
+    <div class="lang-menu">
+      <p class="lang-menu-title">简体中文</p>
+        <a class="lang-menu-link" href="/2026/04/27/LangChain4J-in-Action-Building-a-Medical-AI-Assistant-Agent/" rel="section">English</a>
+    </div>
   </div>
 
 
@@ -675,8 +679,8 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2026/04/26/Message-Middleware-Selection-Guide-RabbitMQ/" rel="prev" title="Message Middleware Selection Guide: RabbitMQ">
-      <i class="fa fa-chevron-left"></i> Message Middleware Selection Guide: RabbitMQ
+    <a href="/zh-CN/2026/04/26/Message-Middleware-Selection-Guide-RabbitMQ/" rel="prev" title="消息中间件选型指南：RabbitMQ">
+      <i class="fa fa-chevron-left"></i> 消息中间件选型指南：RabbitMQ
     </a></div>
       <div class="post-nav-item">
     <a href="/2026/04/27/LangChain4J-in-Action-Building-a-Medical-AI-Assistant-Agent/" rel="next" title="LangChain4J in Action: Building a Medical AI Assistant Agent">
@@ -945,6 +949,22 @@ NexT.utils.loadComments(document.querySelector('#gitalk-container'), () => {
     gitalk.render('gitalk-container');
   }, window.Gitalk);
 });
+</script>
+<script>
+  // Language switcher flyout: click to toggle (desktop hover handled in CSS),
+  // click outside to close.
+  document.querySelectorAll('.site-lang-switcher').forEach(switcher => {
+    const button = switcher.querySelector('.lang-button');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = switcher.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      switcher.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    });
+  });
 </script>
 
 

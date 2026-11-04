@@ -121,10 +121,14 @@
 
 
   <div class="site-lang-switcher">
-    <span class="lang-item lang-current">English</span>
-      <a class="lang-item lang-link" href="/zh-CN/2026/04/26/Message-Middleware-Selection-Guide-RabbitMQ/" rel="section" title="简体中文">
-        <i class="fa fa-language"></i> 简体中文
-      </a>
+    <button type="button" class="lang-button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">
+      <i class="fa fa-language"></i>
+      <i class="fa fa-angle-down lang-chevron"></i>
+    </button>
+    <div class="lang-menu">
+      <p class="lang-menu-title">English</p>
+        <a class="lang-menu-link" href="/zh-CN/2026/04/26/Message-Middleware-Selection-Guide-RabbitMQ/" rel="section">简体中文</a>
+    </div>
   </div>
 
 
@@ -629,12 +633,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/zh-CN/2026/04/26/Message-Middleware-Selection-Guide-RabbitMQ/" rel="prev" title="消息中间件选型指南：RabbitMQ">
-      <i class="fa fa-chevron-left"></i> 消息中间件选型指南：RabbitMQ
+    <a href="/2026/04/19/Getting-Started-with-Docker-A-Practical-Guide-for-Developers/" rel="prev" title="Getting Started with Docker">
+      <i class="fa fa-chevron-left"></i> Getting Started with Docker
     </a></div>
       <div class="post-nav-item">
-    <a href="/zh-CN/2026/04/27/LangChain4J-in-Action-Building-a-Medical-AI-Assistant-Agent/" rel="next" title="LangChain4J 实战：构建医疗 AI 助手 Agent">
-      LangChain4J 实战：构建医疗 AI 助手 Agent <i class="fa fa-chevron-right"></i>
+    <a href="/zh-CN/2026/04/26/Message-Middleware-Selection-Guide-RabbitMQ/" rel="next" title="消息中间件选型指南：RabbitMQ">
+      消息中间件选型指南：RabbitMQ <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -899,6 +903,22 @@ NexT.utils.loadComments(document.querySelector('#gitalk-container'), () => {
     gitalk.render('gitalk-container');
   }, window.Gitalk);
 });
+</script>
+<script>
+  // Language switcher flyout: click to toggle (desktop hover handled in CSS),
+  // click outside to close.
+  document.querySelectorAll('.site-lang-switcher').forEach(switcher => {
+    const button = switcher.querySelector('.lang-button');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = switcher.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      switcher.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    });
+  });
 </script>
 
 

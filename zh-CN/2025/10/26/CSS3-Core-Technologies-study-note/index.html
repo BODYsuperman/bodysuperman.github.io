@@ -119,10 +119,14 @@
 
 
   <div class="site-lang-switcher">
-    <span class="lang-item lang-current">简体中文</span>
-      <a class="lang-item lang-link" href="/2025/10/26/CSS3-Core-Technologies-study-note/" rel="section" title="English">
-        <i class="fa fa-language"></i> English
-      </a>
+    <button type="button" class="lang-button" aria-haspopup="true" aria-expanded="false" aria-label="切换语言">
+      <i class="fa fa-language"></i>
+      <i class="fa fa-angle-down lang-chevron"></i>
+    </button>
+    <div class="lang-menu">
+      <p class="lang-menu-title">简体中文</p>
+        <a class="lang-menu-link" href="/2025/10/26/CSS3-Core-Technologies-study-note/" rel="section">English</a>
+    </div>
   </div>
 
 
@@ -641,8 +645,8 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2025/10/19/CS229-Notes-Part-1-Mathematical-Basics-of-Linear-Regression-%E2%80%94-From-Model-Formulation-to-Gradient-Descent/" rel="prev" title="CS229 Notes (Part 1): Mathematical Basics of Linear Regression — From Model Formulation to Gradient Descent">
-      <i class="fa fa-chevron-left"></i> CS229 Notes (Part 1): Mathematical Basics of Linear Regression — From Model Formulation to Gradient Descent
+    <a href="/zh-CN/2025/10/19/CS229-Notes-Part-1-Mathematical-Basics-of-Linear-Regression-%E2%80%94-From-Model-Formulation-to-Gradient-Descent/" rel="prev" title="CS229 笔记（一）：线性回归的数学基础 — 从模型构建到梯度下降">
+      <i class="fa fa-chevron-left"></i> CS229 笔记（一）：线性回归的数学基础 — 从模型构建到梯度下降
     </a></div>
       <div class="post-nav-item">
     <a href="/2025/10/26/CSS3-Core-Technologies-study-note/" rel="next" title="CSS3 Core Technologies study note">
@@ -911,6 +915,22 @@ NexT.utils.loadComments(document.querySelector('#gitalk-container'), () => {
     gitalk.render('gitalk-container');
   }, window.Gitalk);
 });
+</script>
+<script>
+  // Language switcher flyout: click to toggle (desktop hover handled in CSS),
+  // click outside to close.
+  document.querySelectorAll('.site-lang-switcher').forEach(switcher => {
+    const button = switcher.querySelector('.lang-button');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = switcher.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      switcher.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    });
+  });
 </script>
 
 

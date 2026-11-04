@@ -264,8 +264,8 @@
       </div>
 
       <div class="post-title">
-          <a class="post-title-link" href="/2026/04/26/Message-Middleware-Selection-Guide-RabbitMQ/" itemprop="url">
-            <span itemprop="name">Message Middleware Selection Guide: RabbitMQ</span>
+          <a class="post-title-link" href="/zh-CN/2026/04/26/Message-Middleware-Selection-Guide-RabbitMQ/" itemprop="url">
+            <span itemprop="name">消息中间件选型指南：RabbitMQ</span>
           </a>
       </div>
 
@@ -284,8 +284,8 @@
       </div>
 
       <div class="post-title">
-          <a class="post-title-link" href="/zh-CN/2026/04/26/Message-Middleware-Selection-Guide-RabbitMQ/" itemprop="url">
-            <span itemprop="name">消息中间件选型指南：RabbitMQ</span>
+          <a class="post-title-link" href="/2026/04/26/Message-Middleware-Selection-Guide-RabbitMQ/" itemprop="url">
+            <span itemprop="name">Message Middleware Selection Guide: RabbitMQ</span>
           </a>
       </div>
 
@@ -344,8 +344,8 @@
       </div>
 
       <div class="post-title">
-          <a class="post-title-link" href="/zh-CN/2026/04/12/Backtracking-Algorithm/" itemprop="url">
-            <span itemprop="name">回溯算法</span>
+          <a class="post-title-link" href="/2026/04/12/Backtracking-Algorithm/" itemprop="url">
+            <span itemprop="name">Backtracking Algorithm</span>
           </a>
       </div>
 
@@ -364,8 +364,8 @@
       </div>
 
       <div class="post-title">
-          <a class="post-title-link" href="/2026/04/12/Backtracking-Algorithm/" itemprop="url">
-            <span itemprop="name">Backtracking Algorithm</span>
+          <a class="post-title-link" href="/zh-CN/2026/04/12/Backtracking-Algorithm/" itemprop="url">
+            <span itemprop="name">回溯算法</span>
           </a>
       </div>
 
@@ -611,6 +611,22 @@
 
   
 
+<script>
+  // Language switcher flyout: click to toggle (desktop hover handled in CSS),
+  // click outside to close.
+  document.querySelectorAll('.site-lang-switcher').forEach(switcher => {
+    const button = switcher.querySelector('.lang-button');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = switcher.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      switcher.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
 
 
 </body>
