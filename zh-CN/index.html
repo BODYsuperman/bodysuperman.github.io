@@ -210,6 +210,120 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://bodysuperman.github.io/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/uploads/avatar.jpg">
+      <meta itemprop="name" content="AI with Alex">
+      <meta itemprop="description" content="Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AI with Alex's Blog">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/" class="post-title-link" itemprop="url">SFT 全注解：从零开始微调 Qwen3-0.6B</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-09-20 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-20T12:00:00+08:00">2026-09-20</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
+                </span>
+                  ，
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI/LLM/" itemprop="url" rel="index"><span itemprop="name">LLM</span></a>
+                </span>
+            </span>
+
+          <br>
+            <span class="post-meta-item" title="本文字数">
+              <span class="post-meta-item-icon">
+                <i class="far fa-file-word"></i>
+              </span>
+                <span class="post-meta-item-text">本文字数：</span>
+              <span>13k</span>
+            </span>
+            <span class="post-meta-item" title="阅读时长">
+              <span class="post-meta-item-icon">
+                <i class="far fa-clock"></i>
+              </span>
+                <span class="post-meta-item-text">阅读时长 &asymp;</span>
+              <span>12 分钟</span>
+            </span>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <ul>
+<li><a href="#introduction">引言</a></li>
+<li><a href="#what-is-llm-fine-tuning">什么是 LLM 微调</a></li>
+<li><a href="#the-fine-tuning-workflow">微调的整体流程</a><ul>
+<li><a href="#model-selection">模型选择</a></li>
+<li><a href="#data-preparation">数据准备</a></li>
+<li><a href="#training-methods">训练方法</a></li>
+<li><a href="#model-validation">模型验证</a></li>
+</ul>
+</li>
+<li><a href="#hands-on-sft-qwen3-06b-from-scratch">实战：从零开始 SFT Qwen3-0.6B</a><ul>
+<li><a href="#setup-model-and-data">准备：模型与数据</a></li>
+<li><a href="#step-1-chat-template">第一步：Chat Template</a></li>
+<li><a href="#step-2-answer-mask">第二步：Answer 掩码</a></li>
+<li><a href="#step-3-loss-function">第三步：损失函数</a></li>
+<li><a href="#step-4-training-loop">第四步：训练循环</a></li>
+<li><a href="#step-5-inference-verification">第五步：推理验证</a></li>
+</ul>
+</li>
+<li><a href="#pitfalls-overfitting-and-catastrophic-forgetting">陷阱：过拟合与灾难性遗忘</a></li>
+<li><a href="#faq">常见问题</a></li>
+<li><a href="#summary">总结</a></li>
+</ul>
+        
+      
+    </div>
+
+    
+    
+    
+      <!--noindex-->
+      <div class="post-button">
+        <a class="btn" href="/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/#more" rel="contents">
+          阅读全文 &raquo;
+        </a>
+      </div>
+      <!--/noindex-->
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="https://bodysuperman.github.io/zh-CN/2026/09/06/LangGraph-From-Zero-to-Graph/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -871,141 +985,6 @@
   
   
 
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://bodysuperman.github.io/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/uploads/avatar.jpg">
-      <meta itemprop="name" content="AI with Alex">
-      <meta itemprop="description" content="Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="AI with Alex's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/" class="post-title-link" itemprop="url">从能力到智能：AI Agent 的工具、编程与评估</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2026-06-17 15:09:38" itemprop="dateCreated datePublished" datetime="2026-06-17T15:09:38+08:00">2026-06-17</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-07-24 15:09:38" itemprop="dateModified" datetime="2026-07-24T15:09:38+08:00">2026-07-24</time>
-              </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-folder"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/AI-Agent/" itemprop="url" rel="index"><span itemprop="name">AI Agent</span></a>
-                </span>
-                  ，
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/AI-Agent/AI-Engineering/" itemprop="url" rel="index"><span itemprop="name">AI Engineering</span></a>
-                </span>
-            </span>
-
-          <br>
-            <span class="post-meta-item" title="本文字数">
-              <span class="post-meta-item-icon">
-                <i class="far fa-file-word"></i>
-              </span>
-                <span class="post-meta-item-text">本文字数：</span>
-              <span>13k</span>
-            </span>
-            <span class="post-meta-item" title="阅读时长">
-              <span class="post-meta-item-icon">
-                <i class="far fa-clock"></i>
-              </span>
-                <span class="post-meta-item-text">阅读时长 &asymp;</span>
-              <span>12 分钟</span>
-            </span>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <ul>
-<li><a href="#introduction">引言</a></li>
-<li><a href="#what-the-three-layer-model-of-agent-intelligence">是什么：Agent 智能的三层模型</a></li>
-<li><a href="#tools-the-agents-hands-feet-and-senses">工具：Agent 的手脚与感官</a><ul>
-<li><a href="#tool-classification-five-categories">工具分类：五大类别</a></li>
-<li><a href="#universal-principles-of-tool-design">工具设计的通用原则</a></li>
-<li><a href="#the-mcp-ecosystem-and-the-challenge-of-tool-selection">MCP 生态与工具选择的挑战</a></li>
-<li><a href="#execution-security-proposer-reviewer-and-sidecar">执行安全：提案者-审核者与 Sidecar</a></li>
-<li><a href="#event-driven-asynchronous-agents">事件驱动的异步 Agent</a></li>
-<li><a href="#proactive-tool-discovery-and-skills">主动工具发现与技能</a></li>
-</ul>
-</li>
-<li><a href="#coding-agent-code-as-the-meta-capability">编程 Agent：代码作为元能力</a><ul>
-<li><a href="#the-seven-core-tools-and-the-file-system-hub">七大核心工具与文件系统枢纽</a></li>
-<li><a href="#security-the-lethal-triad-and-trust-boundaries">安全：致命三角与信任边界</a></li>
-<li><a href="#harness-engineering-for-coding-agents">编程 Agent 的 Harness 工程</a></li>
-<li><a href="#failure-and-error-recovery">失败与错误恢复</a></li>
-<li><a href="#six-directions-of-code-as-meta-capability">代码作为元能力的六个方向</a></li>
-</ul>
-</li>
-<li><a href="#evaluation-knowing-whether-it-actually-works">评估：如何知道它到底行不行</a><ul>
-<li><a href="#a-concrete-example">一个具体例子</a></li>
-<li><a href="#automated-evaluation-environments">自动化评估环境</a></li>
-<li><a href="#designing-evaluation-datasets">设计评估数据集</a></li>
-<li><a href="#the-metrics-system-passk-vs-passk">指标体系：Pass@k 与 Pass^k</a></li>
-<li><a href="#llm-as-a-judge-and-rubrics">LLM-as-a-Judge 与评分标准</a></li>
-<li><a href="#pairwise-comparison-and-model-ranking">成对比较与模型排名</a></li>
-<li><a href="#statistical-significance">统计显著性</a></li>
-<li><a href="#from-benchmark-to-system-improvement">从基准测试到系统改进</a></li>
-</ul>
-</li>
-<li><a href="#example-an-end-to-end-mini-case">示例：一个端到端的迷你案例</a></li>
-<li><a href="#best-practices">最佳实践</a></li>
-<li><a href="#faq">常见问题</a></li>
-<li><a href="#summary">总结</a></li>
-<li><a href="#appendix">附录</a></li>
-</ul>
-        
-      
-    </div>
-
-    
-    
-    
-      <!--noindex-->
-      <div class="post-button">
-        <a class="btn" href="/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/#more" rel="contents">
-          阅读全文 &raquo;
-        </a>
-      </div>
-      <!--/noindex-->
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
 
   
   <nav class="pagination">
@@ -1080,20 +1059,20 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">64</span>
+          <span class="site-state-item-count">66</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">36</span>
+        <span class="site-state-item-count">40</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">89</span>
+        <span class="site-state-item-count">101</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -1142,13 +1121,13 @@
       <i class="fa fa-chart-area"></i>
     </span>
       <span class="post-meta-item-text">Symbols count total: </span>
-    <span title="Symbols count total">928k</span>
+    <span title="Symbols count total">962k</span>
     <span class="post-meta-divider">|</span>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
       <span class="post-meta-item-text">Reading time total &asymp;</span>
-    <span title="Reading time total">14:03</span>
+    <span title="Reading time total">14:35</span>
     
     <!--
     

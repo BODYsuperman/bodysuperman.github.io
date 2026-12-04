@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en,zh-CN,default">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/logo-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/logo-16.png">
+  <link rel="mask-icon" href="/images/logo-512.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Monda:300,300italic,400,400italic,700,700italic|Roboto Slab:300,300italic,400,400italic,700,700italic|monospace:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"bodysuperman.github.io","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":true,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null,"use":"Gitalk","text":true},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="Introduction What is LLM Fine-Tuning The Fine-Tuning Workflow Model Selection Data Preparation Training Methods Model Validation   Hands-On: SFT Qwen3-0.6B from Scratch Setup: Model and Data Step 1:">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Annotated SFT: Fine-Tuning Qwen3-0.6B from Scratch">
+<meta property="og:url" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/index.html">
+<meta property="og:site_name" content="AI with Alex&#39;s Blog">
+<meta property="og:description" content="Introduction What is LLM Fine-Tuning The Fine-Tuning Workflow Model Selection Data Preparation Training Methods Model Validation   Hands-On: SFT Qwen3-0.6B from Scratch Setup: Model and Data Step 1:">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-1.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-2.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-3.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-6.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-5.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-4.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-7.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-8.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-9.png">
+<meta property="article:published_time" content="2026-09-20T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-09-20T04:00:00.000Z">
+<meta property="article:author" content="AI with Alex">
+<meta property="article:tag" content="SFT">
+<meta property="article:tag" content="LLM Fine-Tuning">
+<meta property="article:tag" content="ModelScope">
+<meta property="article:tag" content="HuggingFace">
+<meta property="article:tag" content="Qwen3">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="Transformers">
+<meta property="article:tag" content="LoRA">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="BaseModel">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-1.png">
+
+<link rel="canonical" href="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'en'
+  };
+</script>
+
+  <title>The Annotated SFT: Fine-Tuning Qwen3-0.6B from Scratch | AI with Alex's Blog</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/atom.xml" title="AI with Alex's Blog" type="application/atom+xml">
+<link rel="alternate" href="/rss.xml" title="AI with Alex's Blog" type="application/rss+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+
+
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">AI with Alex's Blog</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+  <div class="site-lang-switcher">
+    <button type="button" class="lang-button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">
+      <i class="fa fa-language"></i>
+      <i class="fa fa-angle-down lang-chevron"></i>
+    </button>
+    <div class="lang-menu">
+      <p class="lang-menu-title">English</p>
+        <a class="lang-menu-link" href="/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/" rel="section">简体中文</a>
+    </div>
+  </div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="Searching..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+   
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/uploads/avatar.jpg">
+      <meta itemprop="name" content="AI with Alex">
+      <meta itemprop="description" content="Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AI with Alex's Blog">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          The Annotated SFT: Fine-Tuning Qwen3-0.6B from Scratch
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">Posted on</span>
+
+              <time title="Created: 2026-09-20 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-20T12:00:00+08:00">2026-09-20</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">In</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
+                </span>
+                  , 
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI/LLM/" itemprop="url" rel="index"><span itemprop="name">LLM</span></a>
+                </span>
+                  , 
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI/LLM/SFT/" itemprop="url" rel="index"><span itemprop="name">SFT</span></a>
+                </span>
+                  , 
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI/LLM/SFT/ModelScope/" itemprop="url" rel="index"><span itemprop="name">ModelScope</span></a>
+                </span>
+                  , 
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI/LLM/SFT/ModelScope/HuggingFace/" itemprop="url" rel="index"><span itemprop="name">HuggingFace</span></a>
+                </span>
+            </span>
+
+          
+            <span class="post-meta-item" title="Views" id="busuanzi_container_page_pv">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-eye"></i>
+              </span>
+              <span class="post-meta-item-text">Views: </span>
+              <span id="busuanzi_value_page_pv"></span>
+            </span><br>
+            <span class="post-meta-item" title="Symbols count in article">
+              <span class="post-meta-item-icon">
+                <i class="far fa-file-word"></i>
+              </span>
+                <span class="post-meta-item-text">Symbols count in article: </span>
+              <span>21k</span>
+            </span>
+            <span class="post-meta-item" title="Reading time">
+              <span class="post-meta-item-icon">
+                <i class="far fa-clock"></i>
+              </span>
+                <span class="post-meta-item-text">Reading time &asymp;</span>
+              <span>20 mins.</span>
+            </span>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#what-is-llm-fine-tuning">What is LLM Fine-Tuning</a></li>
+<li><a href="#the-fine-tuning-workflow">The Fine-Tuning Workflow</a><ul>
+<li><a href="#model-selection">Model Selection</a></li>
+<li><a href="#data-preparation">Data Preparation</a></li>
+<li><a href="#training-methods">Training Methods</a></li>
+<li><a href="#model-validation">Model Validation</a></li>
+</ul>
+</li>
+<li><a href="#hands-on-sft-qwen3-06b-from-scratch">Hands-On: SFT Qwen3-0.6B from Scratch</a><ul>
+<li><a href="#setup-model-and-data">Setup: Model and Data</a></li>
+<li><a href="#step-1-chat-template">Step 1: Chat Template</a></li>
+<li><a href="#step-2-answer-mask">Step 2: Answer Mask</a><span id="more"></span></li>
+<li><a href="#step-3-loss-function">Step 3: Loss Function</a></li>
+<li><a href="#step-4-training-loop">Step 4: Training Loop</a></li>
+<li><a href="#step-5-inference-verification">Step 5: Inference Verification</a></li>
+</ul>
+</li>
+<li><a href="#pitfalls-overfitting-and-catastrophic-forgetting">Pitfalls: Overfitting and Catastrophic Forgetting</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#summary">Summary</a></li>
+</ul>
+<p><a name="introduction"></a></p>
+<h2 id="Introduction"><a href="#Introduction" class="headerlink" title="Introduction"></a>Introduction</h2><p>Fine-tuning is the key technique for adapting a general-purpose Large Language Model (LLM) to a specific task, style, domain, or preference. It takes a model that already has general capabilities and continues training its parameters on targeted data.</p>
+<p>But before you reach for fine-tuning, know this: <strong>it is not always the right first move</strong>. For a concrete task, always try lightweight approaches first — Prompt Engineering or Retrieval-Augmented Generation (RAG). Only when those fail to deliver the expected results should you consider fine-tuning.</p>
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-1.png" alt="Diagnose the problem first: unclear expression → Prompt, missing knowledge → RAG, unstable behavior → fine-tuning, real-world execution → Agent"></p>
+<p>One practical note up front: unless stated otherwise, most guides recommend starting from an <strong>Instruct model</strong>, especially for dialogue and Q&amp;A tasks. An Instruct model has already been instruction-tuned — it “understands human language.” You only need a small amount of domain data to adjust its style, format, or specialized knowledge; its original conversational ability is preserved, and training costs stay low. If your dataset is small (say, fewer than 300 examples), the Instruct version is almost always the safer choice.</p>
+<p><a name="what-is-llm-fine-tuning"></a></p>
+<h2 id="What-is-LLM-Fine-Tuning"><a href="#What-is-LLM-Fine-Tuning" class="headerlink" title="What is LLM Fine-Tuning"></a>What is LLM Fine-Tuning</h2><p>Fine-tuning means continuing to train the parameters of an already pre-trained (or generally capable) model with task-specific data, so it adapts to a particular task, style, domain, or preference.</p>
+<p>Its core value shows up in three ways:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Stronger task execution</strong></td>
+<td>Significantly improves reliability and accuracy on a specific task, better matching real application needs</td>
+</tr>
+<tr>
+<td><strong>Customized output behavior</strong></td>
+<td>Makes the model generate content in the expected tone and format — consistent, reliable, spec-compliant</td>
+</tr>
+<tr>
+<td><strong>Injected domain knowledge</strong></td>
+<td>Internalizes domain terminology, rules, and business logic into model parameters, boosting performance in professional scenarios</td>
+</tr>
+</tbody></table>
+<p><a name="the-fine-tuning-workflow"></a></p>
+<h2 id="The-Fine-Tuning-Workflow"><a href="#The-Fine-Tuning-Workflow" class="headerlink" title="The Fine-Tuning Workflow"></a>The Fine-Tuning Workflow</h2><p>The end-to-end fine-tuning pipeline has four stages:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Model Selection  →  Data Preparation  →  Fine-Tuning Training  →  Model Validation</span><br></pre></td></tr></table></figure>
+
+<p><a name="model-selection"></a></p>
+<h3 id="Model-Selection"><a href="#Model-Selection" class="headerlink" title="Model Selection"></a>Model Selection</h3><p>For Supervised Fine-Tuning (SFT), model selection boils down to two questions: <strong>Base model or Instruct model</strong>, and <strong>how large</strong>.</p>
+<p>For the vast majority of applications, start with an <strong>Instruct model</strong>. It has already gone through instruction tuning and preference alignment on top of the Base model, so it understands instructions and converses well out of the box. That lowers the bar for data preparation and training, and fits common tasks like customer support, content generation, structured output, and multi-turn dialogue.</p>
+<p>A <strong>Base model</strong> suits highly customized scenarios: the task format is unusual, or your team has a large volume of high-quality domain data and wants deep adaptation starting from the base state.</p>
+<p>On size: bigger models are generally more capable, but they cost more in GPU memory, training, and inference. The model is not “the bigger the better” — choose based on task complexity, hardware, latency requirements, and deployment cost. In practice, start with a cost-controllable small&#x2F;medium Instruct model, validate, and only scale up if evaluation demands it.</p>
+<p>A quick reference by task type:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Recommended starting point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Intent recognition, text classification</td>
+<td>Instruct, 1B–7B</td>
+</tr>
+<tr>
+<td>Customer-support FAQ &#x2F; ticket assistance</td>
+<td>Instruct, 1B–14B</td>
+</tr>
+<tr>
+<td>Enterprise knowledge-base Q&amp;A &#x2F; RAG</td>
+<td>Instruct, 7B–14B; complex scenarios 14B–32B</td>
+</tr>
+<tr>
+<td>NL2SQL (natural language → SQL)</td>
+<td>Instruct, 7B–14B; complex scenarios 14B–32B</td>
+</tr>
+<tr>
+<td>Local lightweight &#x2F; edge deployment</td>
+<td>Instruct, 0.5B–4B</td>
+</tr>
+</tbody></table>
+<p>These are initial selection references only — the final choice must be settled by task evaluation. For most business fine-tuning projects, run baseline experiments with a 7B&#x2F;8B or 14B Instruct model; if evaluation reveals weak complex reasoning, long-context understanding, or unstable structured output, upgrade to 32B or larger.</p>
+<p><a name="data-preparation"></a></p>
+<h3 id="Data-Preparation"><a href="#Data-Preparation" class="headerlink" title="Data Preparation"></a>Data Preparation</h3><p>When fine-tuning an LLM, <strong>data is the decisive factor</strong> — model performance depends heavily on training-data quality. By source and accessibility, data falls into two categories: public and private.</p>
+<p><strong>Public datasets</strong> are easy to obtain and usually an excellent starting point:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/datasets">Hugging Face Hub</a> — an indispensable resource hosting thousands of datasets, easily accessible through the <code>datasets</code> library. Filter by task type (text generation, summarization, etc.), language, and license to quickly find what you need.</li>
+<li><a target="_blank" rel="noopener" href="https://modelscope.cn/datasets">ModelScope</a> — Alibaba’s open model platform, offering high-quality open-source models and datasets across NLP, computer vision, and multimodal tasks.</li>
+</ul>
+<p><strong>Private data sources</strong> are datasets owned by an enterprise or organization, often protected by copyright or privacy restrictions and limited to internal or authorized use:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Examples</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Internal documents</td>
+<td>Product manuals, policies, technical docs, historical reports, meeting notes</td>
+<td>Strengthening the model’s understanding of company knowledge, processes, and terminology</td>
+</tr>
+<tr>
+<td>User feedback &amp; support data</td>
+<td>Customer inquiries, complaints, reviews, after-sales tickets</td>
+<td>Teaching the model to understand customer issues, improve support-reply style, and classify problems</td>
+</tr>
+<tr>
+<td>Business system data</td>
+<td>Orders, transactions, medical records, QC records, device logs</td>
+<td>After de-identification and processing: classification, extraction, summarization, risk identification, anomaly analysis</td>
+</tr>
+</tbody></table>
+<p>Private data is rarely prepared with model fine-tuning in mind, so it typically needs cleaning, structuring, and labeling first. To build a high-quality domain-specific training set, an internal expert team or an external crowdsourcing platform can systematically organize and annotate the raw data. Automation tools also help — for example, the open-source <strong>EasyDataset</strong> project. With a human-in-the-loop workflow, enterprises can turn private knowledge into high-quality fine-tuning data more efficiently.</p>
+<p>Once you have a dataset, it still needs to be converted into the specific format required for training — and as we will see in the implementation, different training methods require different data shapes.</p>
+<p><a name="training-methods"></a></p>
+<h3 id="Training-Methods"><a href="#Training-Methods" class="headerlink" title="Training Methods"></a>Training Methods</h3><p>The training stage is where the model actually adapts to your task data. Fed with prepared data, the model continues learning on top of its pre-trained capabilities, gradually adapting to the target data format, answer style, domain knowledge, or preferences.</p>
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-2.png" alt="The fine-tuning loop: training data → model → generated response vs. correct answer → loss → parameter update"></p>
+<p>By <strong>training objective and data form</strong>, LLM fine-tuning splits into several methods:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Data form</th>
+<th>Goal</th>
+<th>Cost &#x2F; complexity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SFT</strong> (Supervised Fine-Tuning)</td>
+<td>Labeled pairs: instruction→answer, question→answer, input→output</td>
+<td>Maximize the probability of the standard answer</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>DPO</strong> (Direct Preference Optimization)</td>
+<td>Same prompt with a “better answer” and a “worse answer”</td>
+<td>Prefer the better answer <em>relative</em> to the worse one — learns relative preference, not a single gold answer</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>RLHF</strong> (Reinforcement Learning from Human Feedback)</td>
+<td>Human preference data → reward model → RL optimization</td>
+<td>Generate responses that better match human preferences</td>
+<td>High (extra reward-model stage)</td>
+</tr>
+</tbody></table>
+<p>By <strong>parameter update strategy</strong>, fine-tuning splits into:</p>
+<ul>
+<li><strong>Full-parameter fine-tuning</strong>: updates every parameter in the model. Maximum training freedom, maximum resource consumption.</li>
+<li><strong>Parameter-Efficient Fine-Tuning (PEFT)</strong>: updates only a small number of parameters or introduces small trainable modules. Dramatically lower resource usage while still adapting effectively — common methods include <strong>LoRA</strong> and <strong>QLoRA</strong>.</li>
+</ul>
+<p><a name="model-validation"></a></p>
+<h3 id="Model-Validation"><a href="#Model-Validation" class="headerlink" title="Model Validation"></a>Model Validation</h3><p>After fine-tuning, you must verify the model actually learned the target capability. Validation should not stop at “training loss went down” — combine validation-set metrics, sample inference results, and real task performance to judge generalization, stability, and usability.</p>
+<p>Validation surfaces problems like overfitting, weak instruction-following, and unstable answer quality — and provides the evidence for subsequent data optimization, hyperparameter adjustment, and training-strategy improvements.</p>
+<p><a name="hands-on-sft-qwen3-06b-from-scratch"></a></p>
+<h2 id="Hands-On-SFT-Qwen3-0-6B-from-Scratch"><a href="#Hands-On-SFT-Qwen3-0-6B-from-Scratch" class="headerlink" title="Hands-On: SFT Qwen3-0.6B from Scratch"></a>Hands-On: SFT Qwen3-0.6B from Scratch</h2><p>Now let’s walk through a concrete SFT implementation. The goal: fine-tune <strong>Qwen3-0.6B-Base</strong> into a model that follows human instructions and holds a multi-turn conversation.</p>
+<p><a name="setup-model-and-data"></a></p>
+<h3 id="Setup-Model-and-Data"><a href="#Setup-Model-and-Data" class="headerlink" title="Setup: Model and Data"></a>Setup: Model and Data</h3><p>The training data is the <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k">HuggingFaceH4&#x2F;ultrachat_200k</a> dataset, downloadable from the ModelScope community:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">uv pip install modelscope</span><br><span class="line">modelscope download --dataset HuggingFaceH4/ultrachat_200k \</span><br><span class="line">  --local_dir ./data/ultrachat_200k</span><br></pre></td></tr></table></figure>
+
+<p>The pre-trained model is <code>Qwen/Qwen3-0.6B-Base</code>, also from ModelScope:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">modelscope download --model Qwen/Qwen3-0.6B-Base \</span><br><span class="line">  --local_dir ./model/Qwen3-0.6B-Base</span><br></pre></td></tr></table></figure>
+
+<p><a name="step-1-chat-template"></a></p>
+<h3 id="Step-1-Chat-Template"><a href="#Step-1-Chat-Template" class="headerlink" title="Step 1: Chat Template"></a>Step 1: Chat Template</h3><p>When open-source LLM vendors train instruction&#x2F;dialogue models, they define a fixed <strong>chat template</strong> that converts a multi-turn message sequence into the exact text format the model sees.</p>
+<p>The tokenizer ships with this template. It turns a conversation expressed as a list of messages into a single string that matches the model’s training format:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">[&#123;&quot;role&quot;: &quot;system&quot;,    &quot;content&quot;: &quot;You are a helpful assistant.&quot;&#125;,</span><br><span class="line"> &#123;&quot;role&quot;: &quot;user&quot;,      &quot;content&quot;: &quot;What is SFT?&quot;&#125;,</span><br><span class="line"> &#123;&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;SFT stands for ...&quot;&#125;]</span><br><span class="line"></span><br><span class="line">              │  tokenizer.apply_chat_template(...)</span><br><span class="line">              ▼</span><br><span class="line"></span><br><span class="line">&lt;|im_start|&gt;system</span><br><span class="line">You are a helpful assistant.&lt;|im_end|&gt;</span><br><span class="line">&lt;|im_start|&gt;user</span><br><span class="line">What is SFT?&lt;|im_end|&gt;</span><br><span class="line">&lt;|im_start|&gt;assistant</span><br><span class="line">SFT stands for ...&lt;|im_end|&gt;</span><br></pre></td></tr></table></figure>
+
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-3.png" alt="chat-training"><br>At training time, you can see below process:<br><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-6.png" alt="training"></p>
+<p>At inference time, the <strong>same chat template</strong> must wrap the input: the multi-turn history is organized into a token sequence in the prescribed format, so the LLM can keep doing Next Token Prediction from the context and generate a reply — which is how multi-turn dialogue works.<br><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-5.png" alt="inference-training"></p>
+<p>Here is the data-processing function:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">get_data_ultrachat_200k</span>(<span class="params">config: SFTConfig, tokenizer</span>) -&gt; <span class="type">List</span>[<span class="type">Dict</span>]:</span><br><span class="line">    <span class="keyword">import</span> datasets</span><br><span class="line"></span><br><span class="line">    ultrachat_200k_data: datasets.DatasetDict = datasets.load_dataset(<span class="string">&quot;./data/ultrachat_200k&quot;</span>)</span><br><span class="line"></span><br><span class="line">    train_data = []</span><br><span class="line">    i = <span class="number">0</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        data: <span class="type">List</span> = ultrachat_200k_data[<span class="string">&quot;train_sft&quot;</span>][i][<span class="string">&quot;messages&quot;</span>]</span><br><span class="line"></span><br><span class="line">        <span class="comment"># prepend a system prompt</span></span><br><span class="line">        data.insert(<span class="number">0</span>, &#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;system&quot;</span>, <span class="string">&quot;content&quot;</span>: <span class="string">&quot;You are a helpful assistant.&quot;</span>&#125;)</span><br><span class="line"></span><br><span class="line">        input_ids = tokenizer.apply_chat_template(</span><br><span class="line">            data,</span><br><span class="line">            tokenize=<span class="literal">True</span>,</span><br><span class="line">            add_generation_prompt=<span class="literal">False</span>,</span><br><span class="line">            truncation=<span class="literal">True</span>,</span><br><span class="line">            max_length=<span class="number">2500</span>,</span><br><span class="line">        )</span><br><span class="line"></span><br><span class="line">        train_data.append(&#123;<span class="string">&quot;input_ids&quot;</span>: input_ids&#125;)</span><br><span class="line"></span><br><span class="line">        i += <span class="number">1</span></span><br><span class="line">        <span class="keyword">if</span> i % <span class="number">1000</span> == <span class="number">0</span>:</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">f&quot;processed <span class="subst">&#123;i&#125;</span> samples&quot;</span>)</span><br><span class="line">        <span class="comment"># only train on train_data_size samples</span></span><br><span class="line">        <span class="keyword">if</span> i == config.train_data_size:</span><br><span class="line">            <span class="keyword">break</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> train_data</span><br></pre></td></tr></table></figure>
+
+<p><a name="step-2-answer-mask"></a></p>
+<h3 id="Step-2-Answer-Mask"><a href="#Step-2-Answer-Mask" class="headerlink" title="Step 2: Answer Mask"></a>Step 2: Answer Mask</h3><p>In the SFT stage, we want the model to answer <strong>given</strong> the user’s question (or the multi-turn history). So we should <strong>not</strong> compute loss on the user-prompt tokens — only on the assistant’s answer tokens. <strong>This is the most essential difference between SFT and pre-training.</strong></p>
+<p>After the chat template turns data into token sequences, we build a mask that marks the assistant-answer positions; loss is computed only there:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&lt;|im_start|&gt;user  What is SFT?&lt;|im_end|&gt;  &lt;|im_start|&gt;assistant  SFT stands for...&lt;|im_end|&gt;</span><br><span class="line">└──────────────── mask = 0 (no loss) ────────────────┘└────────── mask = 1 (loss) ──────────┘</span><br></pre></td></tr></table></figure>
+
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-4.png" alt="answer-mask"><br>The mask is built by locating every assistant span — from the tokens after <code>&lt;|im_start|&gt;assistant\n</code> up to and including <code>&lt;|im_end|&gt;</code>:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">create_answer_mask</span>(<span class="params">input_ids: torch.Tensor, tokenizer</span>) -&gt; torch.Tensor:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    Build a 0/1 mask: 1 only on assistant-answer tokens.</span></span><br><span class="line"><span class="string">    input_ids: [batch_size, seq_len]</span></span><br><span class="line"><span class="string">    returns:   [batch_size, seq_len]</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="comment"># token ids of the assistant-turn delimiters</span></span><br><span class="line">    assistant_header_ids = tokenizer.encode(<span class="string">&quot;&lt;|im_start|&gt;assistant\n&quot;</span>, add_special_tokens=<span class="literal">False</span>)</span><br><span class="line">    im_end_id = tokenizer.encode(<span class="string">&quot;&lt;|im_end|&gt;&quot;</span>, add_special_tokens=<span class="literal">False</span>)[<span class="number">0</span>]</span><br><span class="line">    header_len = <span class="built_in">len</span>(assistant_header_ids)</span><br><span class="line"></span><br><span class="line">    mask = torch.zeros_like(input_ids)</span><br><span class="line">    batch_size, seq_len = input_ids.shape</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> b <span class="keyword">in</span> <span class="built_in">range</span>(batch_size):</span><br><span class="line">        ids = input_ids[b].tolist()</span><br><span class="line">        i = <span class="number">0</span></span><br><span class="line">        <span class="keyword">while</span> i &lt;= seq_len - header_len:</span><br><span class="line">            <span class="comment"># found an assistant header -&gt; mask the answer body until &lt;|im_end|&gt;</span></span><br><span class="line">            <span class="keyword">if</span> ids[i:i + header_len] == assistant_header_ids:</span><br><span class="line">                j = i + header_len</span><br><span class="line">                <span class="keyword">while</span> j &lt; seq_len <span class="keyword">and</span> ids[j] != im_end_id:</span><br><span class="line">                    mask[b, j] = <span class="number">1</span></span><br><span class="line">                    j += <span class="number">1</span></span><br><span class="line">                i = j</span><br><span class="line">            i += <span class="number">1</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> mask</span><br></pre></td></tr></table></figure>
+
+<p><a name="step-3-loss-function"></a></p>
+<h3 id="Step-3-Loss-Function"><a href="#Step-3-Loss-Function" class="headerlink" title="Step 3: Loss Function"></a>Step 3: Loss Function</h3><p>The essence of supervised fine-tuning: <strong>given a specific prompt as input, make the model’s output as close as possible to the training data’s answer.</strong></p>
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-7.png" alt="loss-essence"><br>Formally, the goal is to maximize the probability that the model produces the target answer given the question. Since an answer is a sequence of tokens, that probability factorizes into a product of per-step conditional probabilities (the maximum-likelihood idea):</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">P(Answer | Question) = P(y₁ | Question) · P(y₂ | Question, y₁) · … · P(yₙ | Question, y₁…yₙ₋₁)</span><br></pre></td></tr></table></figure>
+
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-8.png" alt="loss"><br>The SFT training objective is to maximize this product. But there’s an engineering catch. Each conditional probability is a number between 0 and 1, and multiplying many numbers below 1 shrinks the result exponentially:</p>
+<ul>
+<li>With an average per-step probability of 0.05, after 20 tokens you get 0.05²⁰ ≈ 9.5 × 10⁻²⁷;</li>
+<li>A normal sentence of tens or hundreds of tokens drives the product below the minimum precision of floating-point numbers — it becomes 0. This is <strong>numerical underflow</strong>.</li>
+</ul>
+<p>So the conclusion is clear: mathematically it’s a product, but <strong>engineering code never multiplies probabilities directly</strong>. Instead, use the logarithm property <code>log(a · b) = log a + log b</code> to turn multiplication into addition, add a negative sign to convert the maximization into the minimization that loss functions use, and divide by the total number of (masked) tokens to get an average loss:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Loss = − (1/N) · Σᵢ log P(yᵢ | Question, y₁…yᵢ₋₁)      (summed over assistant tokens only)</span><br></pre></td></tr></table></figure>
+
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-9.png" alt="loss"><br>Implementation:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">compute_loss</span>(<span class="params">output_logits, target_labels, answer_mask</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    Compute the (masked, averaged) negative log-likelihood loss.</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="comment"># 1. log-softmax over the vocabulary dimension</span></span><br><span class="line">    log_probs = torch.nn.functional.log_softmax(output_logits, dim=-<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 2. gather the log-prob of each target label</span></span><br><span class="line">    target_probs = torch.gather(</span><br><span class="line">        log_probs,</span><br><span class="line">        dim=-<span class="number">1</span>,</span><br><span class="line">        index=target_labels.unsqueeze(-<span class="number">1</span>)</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 3. negate to get negative log-likelihood</span></span><br><span class="line">    negative_target_probs = -target_probs</span><br><span class="line">    negative_target_probs = negative_target_probs.squeeze(-<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 4. apply the answer mask: only assistant tokens contribute</span></span><br><span class="line">    losses = torch.mul(negative_target_probs, answer_mask)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 5. count the real (answer) tokens</span></span><br><span class="line">    total_tokens_num = answer_mask.<span class="built_in">sum</span>()</span><br><span class="line"></span><br><span class="line">    <span class="comment"># average loss: batches without any assistant answer are filtered out</span></span><br><span class="line">    <span class="comment"># beforehand, so total_tokens_num is guaranteed &gt; 0</span></span><br><span class="line">    avg_loss = losses.<span class="built_in">sum</span>() / total_tokens_num</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> avg_loss</span><br></pre></td></tr></table></figure>
+
+<p><a name="step-4-training-loop"></a></p>
+<h3 id="Step-4-Training-Loop"><a href="#Step-4-Training-Loop" class="headerlink" title="Step 4: Training Loop"></a>Step 4: Training Loop</h3><p>With the loss function in place, we can write the main training logic. The overall flow is similar to traditional NLP tasks:</p>
+<ol>
+<li><strong>Tensor preparation</strong>: iterate the data, pad <code>input_ids</code>, build inputs and labels;</li>
+<li><strong>Forward pass</strong>: run the model to get the LM-head logits;</li>
+<li><strong>Loss computation</strong>: apply the loss function to logits and labels for the current batch;</li>
+<li><strong>Backward pass</strong>: compute gradients;</li>
+<li><strong>Parameter update</strong>: update parameters with an optimizer (e.g., AdamW).</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">train</span>(<span class="params">model, tokenizer, config: SFTConfig</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    Training script</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    device = config.device</span><br><span class="line">    model.to(device)</span><br><span class="line">    model.train()</span><br><span class="line">    train_data = get_data_ultrachat_200k(config, tokenizer=tokenizer)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># number of steps</span></span><br><span class="line">    num_steps = <span class="built_in">len</span>(train_data) // config.batch_size \</span><br><span class="line">        <span class="keyword">if</span> <span class="built_in">len</span>(train_data) % config.batch_size == <span class="number">0</span> \</span><br><span class="line">        <span class="keyword">else</span> <span class="built_in">len</span>(train_data) // config.batch_size + <span class="number">1</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># optimizer</span></span><br><span class="line">    optimizer = torch.optim.AdamW(model.parameters(), lr=config.max_learning_rate)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># tensorboard writer</span></span><br><span class="line">    writer = SummaryWriter(config.log_dir)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">import</span> tqdm</span><br><span class="line">    progress_bar = tqdm.tqdm(total=num_steps)</span><br><span class="line">    train_step_losses = []</span><br><span class="line">    pad_token_id = tokenizer.pad_token_id</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> step <span class="keyword">in</span> <span class="built_in">range</span>(num_steps):</span><br><span class="line">        <span class="comment"># 1. get the current batch and pad sequences to the batch max length</span></span><br><span class="line">        batch_data = train_data[step * config.batch_size:(step + <span class="number">1</span>) * config.batch_size]</span><br><span class="line">        max_len = <span class="built_in">max</span>([<span class="built_in">len</span>(seqs[<span class="string">&quot;input_ids&quot;</span>]) <span class="keyword">for</span> seqs <span class="keyword">in</span> batch_data])</span><br><span class="line">        padded_data = []</span><br><span class="line">        <span class="keyword">for</span> ids <span class="keyword">in</span> batch_data:</span><br><span class="line">            padding_length = max_len - <span class="built_in">len</span>(ids[<span class="string">&quot;input_ids&quot;</span>])</span><br><span class="line">            padded_sequence = torch.nn.functional.pad(</span><br><span class="line">                torch.tensor(ids[<span class="string">&quot;input_ids&quot;</span>], dtype=torch.long),</span><br><span class="line">                (<span class="number">0</span>, padding_length),</span><br><span class="line">                value=pad_token_id,</span><br><span class="line">            ).tolist()</span><br><span class="line">            padded_data.append(padded_sequence)</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 2. convert to a tensor</span></span><br><span class="line">        padded_data = torch.tensor(padded_data, dtype=torch.long).to(device)</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 3. shifted input/target pairs for next-token prediction</span></span><br><span class="line">        input_ids = padded_data[:, :-<span class="number">1</span>]</span><br><span class="line">        target_labels = padded_data[:, <span class="number">1</span>:]</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 4. masks: exclude padding tokens AND non-answer tokens</span></span><br><span class="line">        padding_mask = torch.where(input_ids == pad_token_id, <span class="number">0</span>, <span class="number">1</span>)</span><br><span class="line">        answer_mask = create_answer_mask(input_ids, tokenizer)</span><br><span class="line">        final_loss_mask = padding_mask &amp; answer_mask</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 5. forward pass</span></span><br><span class="line">        output_logits = model(input_ids).logits</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 6. loss</span></span><br><span class="line">        loss = compute_loss(output_logits, target_labels, final_loss_mask)</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 7. backward pass</span></span><br><span class="line">        loss.backward()</span><br><span class="line">        progress_bar.update(<span class="number">1</span>)</span><br><span class="line">        progress_bar.set_postfix(&#123;<span class="string">&quot;loss&quot;</span>: loss.item()&#125;)</span><br><span class="line">        train_step_losses.append(loss.item())</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 8. cosine learning-rate schedule with warmup</span></span><br><span class="line">        current_learning_rate = cosine_decay(</span><br><span class="line">            current_step=step,</span><br><span class="line">            warmup_ratio=config.warmup_ratio,</span><br><span class="line">            min_learning_rate=config.min_learing_rate,</span><br><span class="line">            max_learning_rate=config.max_learning_rate,</span><br><span class="line">            total_steps=num_steps,</span><br><span class="line">        )</span><br><span class="line">        writer.add_scalar(<span class="string">&quot;learning_rate&quot;</span>, current_learning_rate, step)</span><br><span class="line">        <span class="keyword">for</span> param_group <span class="keyword">in</span> optimizer.param_groups:</span><br><span class="line">            param_group[<span class="string">&quot;lr&quot;</span>] = current_learning_rate</span><br><span class="line"></span><br><span class="line">        optimizer.step()</span><br><span class="line">        optimizer.zero_grad()</span><br><span class="line"></span><br><span class="line">        <span class="comment"># log the recent average loss</span></span><br><span class="line">        should_log = step % config.log_iter == <span class="number">0</span> <span class="keyword">or</span> step == num_steps - <span class="number">1</span></span><br><span class="line">        <span class="keyword">if</span> should_log:</span><br><span class="line">            average_loss = train_step_losses[-config.log_iter:]</span><br><span class="line">            writer.add_scalar(<span class="string">&quot;train_loss&quot;</span>, np.mean(average_loss), step)</span><br></pre></td></tr></table></figure>
+
+<p><a name="step-5-inference-verification"></a></p>
+<h3 id="Step-5-Inference-Verification"><a href="#Step-5-Inference-Verification" class="headerlink" title="Step 5: Inference Verification"></a>Step 5: Inference Verification</h3><p>Use <code>model.generate()</code> to test the fine-tuned model:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> transformers <span class="keyword">import</span> AutoModelForCausalLM, AutoTokenizer</span><br><span class="line"><span class="keyword">from</span> argparse <span class="keyword">import</span> ArgumentParser</span><br><span class="line"></span><br><span class="line">parser = ArgumentParser()</span><br><span class="line">parser.add_argument(<span class="string">&quot;--prompt&quot;</span>, <span class="built_in">type</span>=<span class="built_in">str</span>)</span><br><span class="line">parser.add_argument(<span class="string">&quot;--model_path&quot;</span>, <span class="built_in">type</span>=<span class="built_in">str</span>)</span><br><span class="line">args = parser.parse_args()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. load model and tokenizer</span></span><br><span class="line">model = AutoModelForCausalLM.from_pretrained(args.model_path)</span><br><span class="line">tokenizer = AutoTokenizer.from_pretrained(args.model_path)</span><br><span class="line"></span><br><span class="line">model.<span class="built_in">eval</span>()</span><br><span class="line">model.to(<span class="string">&quot;cuda&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. tokenize the prompt</span></span><br><span class="line">prompt = args.prompt</span><br><span class="line"><span class="comment"># Why add_generation_prompt=True? Because our mask excluded the three tokens</span></span><br><span class="line"><span class="comment"># &quot;&lt;|im_start|&gt;assistant\n&quot; from the loss. The model never learned to *produce*</span></span><br><span class="line"><span class="comment"># them — it learned to answer *following* them. So at inference we must append</span></span><br><span class="line"><span class="comment"># them ourselves as the generation cue.</span></span><br><span class="line">message_list = [</span><br><span class="line">    &#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;system&quot;</span>, <span class="string">&quot;content&quot;</span>: <span class="string">&quot;你是一个专业的助手&quot;</span>&#125;,</span><br><span class="line">    &#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;user&quot;</span>, <span class="string">&quot;content&quot;</span>: prompt&#125;,</span><br><span class="line">]</span><br><span class="line">inputs = tokenizer.apply_chat_template(</span><br><span class="line">    message_list,</span><br><span class="line">    tokenize=<span class="literal">True</span>,</span><br><span class="line">    add_generation_prompt=<span class="literal">True</span>,</span><br><span class="line">    return_tensors=<span class="string">&quot;pt&quot;</span>,</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. autoregressive generation</span></span><br><span class="line">input_ids = inputs[<span class="string">&quot;input_ids&quot;</span>].to(<span class="string">&quot;cuda&quot;</span>)</span><br><span class="line">attention_mask = inputs[<span class="string">&quot;attention_mask&quot;</span>].to(<span class="string">&quot;cuda&quot;</span>)</span><br><span class="line">output_ids = model.generate(</span><br><span class="line">    input_ids=input_ids,</span><br><span class="line">    attention_mask=attention_mask,</span><br><span class="line">    eos_token_id=[<span class="number">151643</span>, <span class="number">151645</span>],</span><br><span class="line">    max_new_tokens=<span class="number">128</span>,</span><br><span class="line">)</span><br><span class="line">res_token_ids = output_ids[<span class="number">0</span>][<span class="built_in">len</span>(input_ids[<span class="number">0</span>]):]</span><br><span class="line"><span class="built_in">print</span>(tokenizer.decode(res_token_ids))</span><br></pre></td></tr></table></figure>
+
+<p><a name="pitfalls-overfitting-and-catastrophic-forgetting"></a></p>
+<h2 id="Pitfalls-Overfitting-and-Catastrophic-Forgetting"><a href="#Pitfalls-Overfitting-and-Catastrophic-Forgetting" class="headerlink" title="Pitfalls: Overfitting and Catastrophic Forgetting"></a>Pitfalls: Overfitting and Catastrophic Forgetting</h2><p>With SFT, if you train too many epochs, use too high a learning rate, or train on a small dataset with a narrow distribution, the model may <strong>overfit</strong> the fine-tuning data: it performs well on training-related tasks but degrades on general knowledge, general instruction-following, or out-of-distribution questions. In part this manifests as <strong>catastrophic forgetting</strong> — the model’s original general capabilities get overwritten or weakened by the new task data.</p>
+<p>Mitigations:</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>How to apply</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Control epochs &amp; learning rate</strong></td>
+<td>Use early stopping based on validation-set performance. For small datasets, start with 1–2 epochs, then adjust based on validation and real results</td>
+</tr>
+<tr>
+<td><strong>Mix in general data</strong></td>
+<td>Alongside task data, include some high-quality general instruction&#x2F;answer data to reduce the model’s drift toward a single task</td>
+</tr>
+<tr>
+<td><strong>Dual evaluation sets</strong></td>
+<td>Maintain both a task-capability and a general-capability benchmark; evaluate both after fine-tuning so you don’t sacrifice base abilities for task performance</td>
+</tr>
+</tbody></table>
+<p><a name="faq"></a></p>
+<h2 id="FAQ"><a href="#FAQ" class="headerlink" title="FAQ"></a>FAQ</h2><p><strong>Q1: Should I fine-tune a Base model or an Instruct model?</strong></p>
+<p>For most applications, start with the Instruct model. It already understands instructions and converses well, so you need less data and less training effort. Choose a Base model only for highly customized scenarios — an unusual task format, or a large volume of high-quality domain data with deep adaptation goals.</p>
+<p><strong>Q2: I only have a few hundred labeled examples. Is fine-tuning worth it?</strong></p>
+<p>Try Prompt Engineering and RAG first — they are cheaper and often sufficient. If you do fine-tune with very little data (&lt; 300 examples), use an Instruct model, keep epochs to 1–2, and mix in general instruction data to avoid catastrophic forgetting.</p>
+<p><strong>Q3: What is the essential difference between SFT and pre-training?</strong></p>
+<p>The loss mask. Pre-training computes loss on all tokens; SFT computes loss <strong>only on the assistant’s answer tokens</strong>. The model learns to answer given a prompt, not to reproduce the prompt.</p>
+<p><strong>Q4: Why not multiply token probabilities directly in the loss?</strong></p>
+<p>Numerical underflow. Per-token probabilities are below 1, and a product of dozens of them collapses below floating-point precision to 0. Taking the log turns the product into a sum, and negating turns maximization into minimization.</p>
+<p><strong>Q5: Why does inference need <code>add_generation_prompt=True</code>?</strong></p>
+<p>Because the answer mask excluded the <code>&lt;|im_start|&gt;assistant\n</code> header tokens from the loss — the model never learned to generate them, only to continue after them. Inference must append that header as the cue to start answering.</p>
+<p><strong>Q6: SFT, DPO, or RLHF — which one do I need?</strong></p>
+<p>SFT if you have labeled instruction→answer pairs and want the model to imitate a standard answer. DPO if you have preference pairs (better vs. worse answers for the same prompt) and want relative-preference learning at moderate cost. RLHF if you need the strongest behavior alignment and can afford the extra reward-model training stage and pipeline complexity.</p>
+<p><strong>Q7: How big should the model be?</strong></p>
+<p>Not “as big as possible.” Match size to task complexity, hardware, latency, and deployment cost. A 7B&#x2F;8B or 14B Instruct model is a solid baseline for most business projects; scale to 32B+ only when evaluation shows deficits in complex reasoning, long context, or structured-output stability.</p>
+<p><a name="summary"></a></p>
+<h2 id="Summary"><a href="#Summary" class="headerlink" title="Summary"></a>Summary</h2><ul>
+<li><strong>Fine-tuning adapts a general LLM to a specific task, style, domain, or preference</strong> — but try Prompt Engineering and RAG first, and prefer Instruct models as the starting point.</li>
+<li><strong>The workflow is four stages</strong>: Model Selection → Data Preparation → Training → Validation. Model choice trades capability against cost; data quality decides the ceiling of model performance.</li>
+<li><strong>Training methods differ by objective</strong> (SFT imitates standard answers, DPO learns relative preferences, RLHF aligns via a reward model) <strong>and by update strategy</strong> (full-parameter vs. PEFT like LoRA&#x2F;QLoRA).</li>
+<li><strong>The SFT implementation reduces to a few core ideas</strong>: the chat template converts dialogue to tokens; the answer mask restricts loss to assistant tokens — the essential difference from pre-training; the loss is an averaged negative log-likelihood (log-sum, never probability product, to avoid underflow); the training loop is standard padding → forward → loss → backward → optimizer step; and inference must re-add the generation prompt.</li>
+<li><strong>Watch for overfitting and catastrophic forgetting</strong>: control epochs and learning rate, mix in general data, and evaluate task and general capabilities side by side.</li>
+</ul>
+<link rel="stylesheet" href="/css/folder.css" type="text/css"><script src="/js/folder.js" type="text/javascript" async></script>
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/SFT/" rel="tag"># SFT</a>
+              <a href="/tags/LLM-Fine-Tuning/" rel="tag"># LLM Fine-Tuning</a>
+              <a href="/tags/ModelScope/" rel="tag"># ModelScope</a>
+              <a href="/tags/HuggingFace/" rel="tag"># HuggingFace</a>
+              <a href="/tags/Qwen3/" rel="tag"># Qwen3</a>
+              <a href="/tags/Python/" rel="tag"># Python</a>
+              <a href="/tags/Transformers/" rel="tag"># Transformers</a>
+              <a href="/tags/LoRA/" rel="tag"># LoRA</a>
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
+              <a href="/tags/BaseModel/" rel="tag"># BaseModel</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/" rel="prev" title="SFT 全注解：从零开始微调 Qwen3-0.6B">
+      <i class="fa fa-chevron-left"></i> SFT 全注解：从零开始微调 Qwen3-0.6B
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+
+            
+            <div class="post-copyright" style="margin: 0 0 10px 0;">
+              <p class="post-copyright-author" style="margin: 0 0 5px 0 !important;"><strong>Author:</strong> <a href="https://github.com/BODYsuperman" target="_blank">Alex</a></p>
+              <p class="post-copyright-link" style="margin: 0 0 5px 0 !important;"><strong>Article Link:</strong> <a href="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/" target="_blank">https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/</a></p>
+              <p class="post-copyright-license" style="margin: 0 !important;"><strong>License:</strong> This article is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>. Please credit the original author and include the source link when reposting.</p>
+            </div>
+
+          </div>
+          
+    <div class="comments" id="gitalk-container"></div>
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Introduction"><span class="nav-number">1.</span> <span class="nav-text">Introduction</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#What-is-LLM-Fine-Tuning"><span class="nav-number">2.</span> <span class="nav-text">What is LLM Fine-Tuning</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#The-Fine-Tuning-Workflow"><span class="nav-number">3.</span> <span class="nav-text">The Fine-Tuning Workflow</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Model-Selection"><span class="nav-number">3.1.</span> <span class="nav-text">Model Selection</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Data-Preparation"><span class="nav-number">3.2.</span> <span class="nav-text">Data Preparation</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Training-Methods"><span class="nav-number">3.3.</span> <span class="nav-text">Training Methods</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Model-Validation"><span class="nav-number">3.4.</span> <span class="nav-text">Model Validation</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Hands-On-SFT-Qwen3-0-6B-from-Scratch"><span class="nav-number">4.</span> <span class="nav-text">Hands-On: SFT Qwen3-0.6B from Scratch</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Setup-Model-and-Data"><span class="nav-number">4.1.</span> <span class="nav-text">Setup: Model and Data</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Step-1-Chat-Template"><span class="nav-number">4.2.</span> <span class="nav-text">Step 1: Chat Template</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Step-2-Answer-Mask"><span class="nav-number">4.3.</span> <span class="nav-text">Step 2: Answer Mask</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Step-3-Loss-Function"><span class="nav-number">4.4.</span> <span class="nav-text">Step 3: Loss Function</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Step-4-Training-Loop"><span class="nav-number">4.5.</span> <span class="nav-text">Step 4: Training Loop</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Step-5-Inference-Verification"><span class="nav-number">4.6.</span> <span class="nav-text">Step 5: Inference Verification</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Pitfalls-Overfitting-and-Catastrophic-Forgetting"><span class="nav-number">5.</span> <span class="nav-text">Pitfalls: Overfitting and Catastrophic Forgetting</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#FAQ"><span class="nav-number">6.</span> <span class="nav-text">FAQ</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Summary"><span class="nav-number">7.</span> <span class="nav-text">Summary</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="AI with Alex"
+      src="/uploads/avatar.jpg">
+  <p class="site-author-name" itemprop="name">AI with Alex</p>
+  <div class="site-description" itemprop="description">Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">66</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/categories/">
+          
+        <span class="site-state-item-count">40</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">101</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/BODYsuperman" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;BODYsuperman" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS Feed → &#x2F;atom.xml"><i class="fas fa-rss fa-fw"></i>RSS Feed</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:meijiaping6@gmail.com" title="Email → mailto:meijiaping6@gmail.com" rel="noopener" target="_blank"><i class="fas fa-envelope fa-fw"></i>Email</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/9644964/alexandar-may-msft?tab=answers&sort=votes" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;9644964&#x2F;alexandar-may-msft?tab&#x3D;answers&amp;sort&#x3D;votes" rel="noopener" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">AI with Alex</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-area"></i>
+    </span>
+      <span class="post-meta-item-text">Symbols count total: </span>
+    <span title="Symbols count total">962k</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+      <span class="post-meta-item-text">Reading time total &asymp;</span>
+    <span title="Reading time total">14:35</span>
+    
+    <!--
+    
+    -->
+</div>
+
+<!--
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a>
+   </div>
+--><script color="0,0,255" opacity="0.5" zIndex="-1" count="99" src="https://cdn.jsdelivr.net/npm/canvas-nest.js@1/dist/canvas-nest.js"></script>
+
+
+
+
+
+
+        
+
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <span class="post-meta-item" id="busuanzi_container_site_uv"  >
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="Total Visitors">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv"  >
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="Total Views">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.css">
+
+<script>
+NexT.utils.loadComments(document.querySelector('#gitalk-container'), () => {
+  NexT.utils.getScript('//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js', () => {
+    var gitalk = new Gitalk({
+      clientID    : 'Ov23liVJTzqy1rzaDXXM',
+      clientSecret: '5e785a7d46e69f7509e6c2f7730855a55944df33',
+      repo        : 'blog-comment',
+      owner       : 'BODYsuperman',
+      admin       : ['BODYsuperman'],
+      id          : '3f08a209ab1367a2f3f2de63064b1028',
+        language: '',
+      distractionFreeMode: true
+    });
+    gitalk.render('gitalk-container');
+  }, window.Gitalk);
+});
+</script>
+<script>
+  // Language switcher flyout: click to toggle (desktop hover handled in CSS),
+  // click outside to close.
+  document.querySelectorAll('.site-lang-switcher').forEach(switcher => {
+    const button = switcher.querySelector('.lang-button');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = switcher.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      switcher.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+
+</body>
+</html>

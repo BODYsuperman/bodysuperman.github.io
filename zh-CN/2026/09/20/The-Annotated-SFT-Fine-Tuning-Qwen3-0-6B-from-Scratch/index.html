@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en,zh-CN,default">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/logo-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/logo-16.png">
+  <link rel="mask-icon" href="/images/logo-512.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Monda:300,300italic,400,400italic,700,700italic|Roboto Slab:300,300italic,400,400italic,700,700italic|monospace:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"bodysuperman.github.io","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":true,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null,"use":"Gitalk","text":true},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="引言 什么是 LLM 微调 微调的整体流程 模型选择 数据准备 训练方法 模型验证   实战：从零开始 SFT Qwen3-0.6B 准备：模型与数据 第一步：Chat Template 第二步：Answer 掩码 第三步：损失函数 第四步：训练循环 第五步：推理验证   陷阱：过拟合与灾难性遗忘 常见问题 总结">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SFT 全注解：从零开始微调 Qwen3-0.6B">
+<meta property="og:url" content="https://bodysuperman.github.io/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/index.html">
+<meta property="og:site_name" content="AI with Alex&#39;s Blog">
+<meta property="og:description" content="引言 什么是 LLM 微调 微调的整体流程 模型选择 数据准备 训练方法 模型验证   实战：从零开始 SFT Qwen3-0.6B 准备：模型与数据 第一步：Chat Template 第二步：Answer 掩码 第三步：损失函数 第四步：训练循环 第五步：推理验证   陷阱：过拟合与灾难性遗忘 常见问题 总结">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-1.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-2.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-3.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-6.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-5.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-4.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-7.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-8.png">
+<meta property="og:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-9.png">
+<meta property="article:published_time" content="2026-09-20T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-09-20T04:00:00.000Z">
+<meta property="article:author" content="AI with Alex">
+<meta property="article:tag" content="SFT">
+<meta property="article:tag" content="ModelScope">
+<meta property="article:tag" content="HuggingFace">
+<meta property="article:tag" content="Qwen3">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="Transformers">
+<meta property="article:tag" content="LoRA">
+<meta property="article:tag" content="BaseModel">
+<meta property="article:tag" content="LLM 微调">
+<meta property="article:tag" content="深度学习">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-1.png">
+
+<link rel="canonical" href="https://bodysuperman.github.io/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>SFT 全注解：从零开始微调 Qwen3-0.6B | AI with Alex's Blog</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/atom.xml" title="AI with Alex's Blog" type="application/atom+xml">
+<link rel="alternate" href="/rss.xml" title="AI with Alex's Blog" type="application/rss+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+
+
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">AI with Alex's Blog</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+  <div class="site-lang-switcher">
+    <button type="button" class="lang-button" aria-haspopup="true" aria-expanded="false" aria-label="切换语言">
+      <i class="fa fa-language"></i>
+      <i class="fa fa-angle-down lang-chevron"></i>
+    </button>
+    <div class="lang-menu">
+      <p class="lang-menu-title">简体中文</p>
+        <a class="lang-menu-link" href="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/" rel="section">English</a>
+    </div>
+  </div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="Searching..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+   
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://bodysuperman.github.io/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/uploads/avatar.jpg">
+      <meta itemprop="name" content="AI with Alex">
+      <meta itemprop="description" content="Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="AI with Alex's Blog">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          SFT 全注解：从零开始微调 Qwen3-0.6B
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-09-20 12:00:00" itemprop="dateCreated datePublished" datetime="2026-09-20T12:00:00+08:00">2026-09-20</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
+                </span>
+                  ，
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/AI/LLM/" itemprop="url" rel="index"><span itemprop="name">LLM</span></a>
+                </span>
+            </span>
+
+          
+            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-eye"></i>
+              </span>
+              <span class="post-meta-item-text">阅读次数：</span>
+              <span id="busuanzi_value_page_pv"></span>
+            </span><br>
+            <span class="post-meta-item" title="本文字数">
+              <span class="post-meta-item-icon">
+                <i class="far fa-file-word"></i>
+              </span>
+                <span class="post-meta-item-text">本文字数：</span>
+              <span>13k</span>
+            </span>
+            <span class="post-meta-item" title="阅读时长">
+              <span class="post-meta-item-icon">
+                <i class="far fa-clock"></i>
+              </span>
+                <span class="post-meta-item-text">阅读时长 &asymp;</span>
+              <span>12 分钟</span>
+            </span>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <ul>
+<li><a href="#introduction">引言</a></li>
+<li><a href="#what-is-llm-fine-tuning">什么是 LLM 微调</a></li>
+<li><a href="#the-fine-tuning-workflow">微调的整体流程</a><ul>
+<li><a href="#model-selection">模型选择</a></li>
+<li><a href="#data-preparation">数据准备</a></li>
+<li><a href="#training-methods">训练方法</a></li>
+<li><a href="#model-validation">模型验证</a></li>
+</ul>
+</li>
+<li><a href="#hands-on-sft-qwen3-06b-from-scratch">实战：从零开始 SFT Qwen3-0.6B</a><ul>
+<li><a href="#setup-model-and-data">准备：模型与数据</a></li>
+<li><a href="#step-1-chat-template">第一步：Chat Template</a></li>
+<li><a href="#step-2-answer-mask">第二步：Answer 掩码</a></li>
+<li><a href="#step-3-loss-function">第三步：损失函数</a></li>
+<li><a href="#step-4-training-loop">第四步：训练循环</a></li>
+<li><a href="#step-5-inference-verification">第五步：推理验证</a></li>
+</ul>
+</li>
+<li><a href="#pitfalls-overfitting-and-catastrophic-forgetting">陷阱：过拟合与灾难性遗忘</a></li>
+<li><a href="#faq">常见问题</a></li>
+<li><a href="#summary">总结</a></li>
+</ul>
+<span id="more"></span>
+
+<p><a name="introduction"></a></p>
+<h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2><p>微调（Fine-Tuning）是将通用大语言模型（LLM）适配到特定任务、风格、领域或偏好的关键技术：在一个已经具备通用能力的模型基础上，用目标数据继续训练它的参数。</p>
+<p>但在动手微调之前，请先记住一件事：<strong>微调并不总是第一选择</strong>。面对具体任务，应优先尝试轻量级方案——提示工程（Prompt Engineering）或检索增强生成（RAG）。只有当它们达不到预期效果时，才考虑微调。</p>
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-1.png" alt="先诊断问题：表达不清 → Prompt，缺少知识 → RAG，行为不稳 → 微调，需要执行 → Agent"></p>
+<p>一个实用的前置建议：如无特殊说明，多数实践指南都推荐从 <strong>Instruct 模型</strong>开始微调，尤其是对话、问答类任务。Instruct 模型已经过指令微调——它”听得懂人话”。你只需用少量领域数据调整它的风格、格式或专业知识，它原有的对话能力不会丢失，训练成本也相对较低。如果数据量很少（比如少于 300 条），选择 Instruct 版本几乎是更稳妥的做法。</p>
+<p><a name="what-is-llm-fine-tuning"></a></p>
+<h2 id="什么是-LLM-微调"><a href="#什么是-LLM-微调" class="headerlink" title="什么是 LLM 微调"></a>什么是 LLM 微调</h2><p>微调是指在已经预训练好（或已具备通用能力）的模型基础上，用任务特定的数据继续训练其参数，使其适应某个任务、风格、领域或偏好。</p>
+<p>其核心价值主要体现在三个方面：</p>
+<table>
+<thead>
+<tr>
+<th>价值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>增强任务执行能力</strong></td>
+<td>显著提升模型在特定任务上的可靠性与准确性，更好地满足实际应用需求</td>
+</tr>
+<tr>
+<td><strong>定制输出行为</strong></td>
+<td>使模型按预期的语气、格式生成内容，保证输出一致、可靠、符合规范</td>
+</tr>
+<tr>
+<td><strong>注入领域知识</strong></td>
+<td>将领域术语、规则与业务逻辑内化到模型参数中，增强专业场景下的表现</td>
+</tr>
+</tbody></table>
+<p><a name="the-fine-tuning-workflow"></a></p>
+<h2 id="微调的整体流程"><a href="#微调的整体流程" class="headerlink" title="微调的整体流程"></a>微调的整体流程</h2><p>端到端的微调流程分为四个阶段：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">模型选择  →  数据准备  →  微调训练  →  模型验证</span><br></pre></td></tr></table></figure>
+
+<p><a name="model-selection"></a></p>
+<h3 id="模型选择"><a href="#模型选择" class="headerlink" title="模型选择"></a>模型选择</h3><p>进行监督微调（SFT）时，模型选择归结为两个问题：<strong>选 Base 模型还是 Instruct 模型</strong>，以及<strong>选多大规模</strong>。</p>
+<p>对绝大多数应用场景，建议优先选择 <strong>Instruct 模型</strong>。它在 Base 模型之上已经历指令微调与偏好对齐等后训练流程，开箱即具备良好的指令理解与对话能力，因此能降低数据准备和训练的难度，更适合客服问答、内容生成、结构化输出、多轮对话等常见任务。</p>
+<p><strong>Base 模型</strong>则适合高度定制化场景：任务形式非常特殊，或团队拥有大量高质量领域数据，希望从基础状态开始做深度适配。</p>
+<p>关于规模：参数量越大的模型通常能力越强，但显存占用、训练成本与推理成本也更高。模型并非”越大越好”，而应结合任务复杂度、硬件资源、响应速度与部署成本综合选择。实践中可以先从成本可控的中小规模 Instruct 模型开始验证，再根据评测效果决定是否扩大规模。</p>
+<p>按任务类型的初始选型参考：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>推荐起点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>意图识别、文本分类</td>
+<td>Instruct，1B–7B</td>
+</tr>
+<tr>
+<td>智能客服 FAQ &#x2F; 工单辅助</td>
+<td>Instruct，1B–14B</td>
+</tr>
+<tr>
+<td>企业知识库问答 &#x2F; RAG</td>
+<td>Instruct，7B–14B 起步；复杂场景 14B–32B</td>
+</tr>
+<tr>
+<td>NL2SQL（自然语言转 SQL）</td>
+<td>Instruct，7B–14B 起步；复杂场景 14B–32B</td>
+</tr>
+<tr>
+<td>本地轻量部署、边缘设备</td>
+<td>Instruct，0.5B–4B</td>
+</tr>
+</tbody></table>
+<p>以上仅作初始选型参考，最终仍应通过任务评测确定。对多数业务微调项目，可先用 7B&#x2F;8B 或 14B 级别的 Instruct 模型做基线实验；若评测发现复杂推理、长上下文理解或结构化输出稳定性不足，再考虑升级到 32B 或更大参数模型。</p>
+<p><a name="data-preparation"></a></p>
+<h3 id="数据准备"><a href="#数据准备" class="headerlink" title="数据准备"></a>数据准备</h3><p>微调大语言模型时，<strong>数据是决定模型性能与适用性的关键因素</strong>——模型表现很大程度上取决于训练数据的质量。按来源与可访问性，数据通常分为两类：公共数据源与私有数据源。</p>
+<p><strong>公共数据集</strong>易获取，通常是绝佳的起点：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://huggingface.co/datasets">Hugging Face Hub</a>——不可或缺的资源，托管数千个数据集，可通过 <code>datasets</code> 库轻松访问。支持按任务类型（文本生成、摘要等）、语言与许可证筛选，快速找到符合需求的数据。</li>
+<li><a target="_blank" rel="noopener" href="https://modelscope.cn/datasets">ModelScope</a>——阿里巴巴旗下模型开放平台，提供大量高质量开源模型与数据集，覆盖自然语言处理、计算机视觉与多模态任务。</li>
+</ul>
+<p><strong>私有数据源</strong>指企业或组织内部拥有的数据集，往往受版权或隐私限制，仅限内部或授权范围内使用：</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>示例</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>企业内部文档</td>
+<td>产品手册、制度规范、技术文档、历史报告、会议纪要</td>
+<td>增强模型对企业知识、流程与术语的理解</td>
+</tr>
+<tr>
+<td>用户反馈与客服数据</td>
+<td>客户咨询、投诉、评论、售后工单</td>
+<td>训练模型理解客户问题、改进客服回复风格与问题分类</td>
+</tr>
+<tr>
+<td>业务系统数据</td>
+<td>订单记录、交易流水、电子病历、质检记录、设备日志</td>
+<td>脱敏加工后构造分类、抽取、摘要、风险识别、异常分析等任务样本</td>
+</tr>
+</tbody></table>
+<p>私有数据通常并非专为微调准备，使用前往往需要清洗、结构化与标注等预处理。为构建高质量的领域训练集，企业可由内部专业团队或外部众包平台对原始数据进行系统化整理与标注。自动化工具也能提升效率，例如开源方案 <strong>EasyDataset</strong>：在人机协同的工作模式下，企业可以更高效地把私有知识转化为高质量微调数据。</p>
+<p>拿到数据集后，还需要将其处理成训练所需的专门格式——后面的实现部分会看到，不同的训练方法还需要把数据处理成对应的不同形式。</p>
+<p><a name="training-methods"></a></p>
+<h3 id="训练方法"><a href="#训练方法" class="headerlink" title="训练方法"></a>训练方法</h3><p>训练阶段是模型真正根据任务数据进行调整的核心环节。把准备好的数据送入模型，让它在已有预训练能力的基础上继续学习，逐渐适应目标数据格式、回答风格、领域知识或偏好要求。</p>
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-2.png" alt="微调闭环：训练数据 → 模型 → 生成回答与标准答案对比 → 损失 → 参数更新"></p>
+<p>按<strong>训练目标与数据形式</strong>，LLM 微调可分为多种方法：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>数据形式</th>
+<th>目标</th>
+<th>成本 &#x2F; 复杂度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SFT</strong>（监督微调）</td>
+<td>标注对：指令→回答、问题→答案、输入→输出</td>
+<td>最大化标准答案的出现概率</td>
+<td>低</td>
+</tr>
+<tr>
+<td><strong>DPO</strong>（直接偏好优化）</td>
+<td>同一 prompt 下的”更优回答”与”较差回答”</td>
+<td>相对较差回答更偏好更优回答——学习相对偏好，而非单一标准答案</td>
+<td>中</td>
+</tr>
+<tr>
+<td><strong>RLHF</strong>（基于人类反馈的强化学习）</td>
+<td>人工偏好数据 → 奖励模型 → 强化学习优化</td>
+<td>生成更符合人类偏好的回答</td>
+<td>高（额外的奖励模型阶段）</td>
+</tr>
+</tbody></table>
+<p>按<strong>参数更新方式</strong>，微调又可分为：</p>
+<ul>
+<li><strong>全参数微调</strong>：更新模型全部参数。训练自由度最高，资源消耗也最大。</li>
+<li><strong>参数高效微调（PEFT）</strong>：仅更新少量参数或引入少量可训练模块，在显著降低资源消耗的同时高效适配目标任务。常见方法有 <strong>LoRA</strong>、<strong>QLoRA</strong> 等。</li>
+</ul>
+<p><a name="model-validation"></a></p>
+<h3 id="模型验证"><a href="#模型验证" class="headerlink" title="模型验证"></a>模型验证</h3><p>微调完成后，必须验证模型是否真正学到了目标任务能力。验证不能只看”训练损失下降了”——要结合验证集指标、样例推理结果与实际任务效果，综合判断模型的泛化能力、稳定性与可用性。</p>
+<p>通过验证可以发现过拟合、指令跟随能力不足、回答质量不稳定等问题，并为后续的数据优化、超参调整与训练策略改进提供依据。</p>
+<p><a name="hands-on-sft-qwen3-06b-from-scratch"></a></p>
+<h2 id="实战：从零开始-SFT-Qwen3-0-6B"><a href="#实战：从零开始-SFT-Qwen3-0-6B" class="headerlink" title="实战：从零开始 SFT Qwen3-0.6B"></a>实战：从零开始 SFT Qwen3-0.6B</h2><p>下面通过一个具体例子讲解 SFT 的基本实现过程。目标：将 <strong>Qwen3-0.6B-Base</strong> 微调成一个遵循人类指令、能进行多轮对话的模型。</p>
+<p><a name="setup-model-and-data"></a></p>
+<h3 id="准备：模型与数据"><a href="#准备：模型与数据" class="headerlink" title="准备：模型与数据"></a>准备：模型与数据</h3><p>训练数据为 <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k">HuggingFaceH4&#x2F;ultrachat_200k</a> 数据集，可从魔搭社区下载：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">uv pip install modelscope</span><br><span class="line">modelscope download --dataset HuggingFaceH4/ultrachat_200k \</span><br><span class="line">  --local_dir ./data/ultrachat_200k</span><br></pre></td></tr></table></figure>
+
+<p>预训练模型为 <code>Qwen/Qwen3-0.6B-Base</code>，同样可在魔搭社区下载：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">modelscope download --model Qwen/Qwen3-0.6B-Base \</span><br><span class="line">  --local_dir ./model/Qwen3-0.6B-Base</span><br></pre></td></tr></table></figure>
+
+<p><a name="step-1-chat-template"></a></p>
+<h3 id="第一步：Chat-Template"><a href="#第一步：Chat-Template" class="headerlink" title="第一步：Chat Template"></a>第一步：Chat Template</h3><p>开源大模型厂商或团队在训练指令微调 &#x2F; 对话模型时，通常都会定义一套固定的 <strong>chat template</strong>，把多轮消息序列转换成模型实际看到的文本格式。</p>
+<p>tokenizer 自带这套模板，能把以列表表示的对话转换成符合模型训练格式的单一字符串：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">[&#123;&quot;role&quot;: &quot;system&quot;,    &quot;content&quot;: &quot;You are a helpful assistant.&quot;&#125;,</span><br><span class="line"> &#123;&quot;role&quot;: &quot;user&quot;,      &quot;content&quot;: &quot;What is SFT?&quot;&#125;,</span><br><span class="line"> &#123;&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;SFT stands for ...&quot;&#125;]</span><br><span class="line"></span><br><span class="line">              │  tokenizer.apply_chat_template(...)</span><br><span class="line">              ▼</span><br><span class="line"></span><br><span class="line">&lt;|im_start|&gt;system</span><br><span class="line">You are a helpful assistant.&lt;|im_end|&gt;</span><br><span class="line">&lt;|im_start|&gt;user</span><br><span class="line">What is SFT?&lt;|im_end|&gt;</span><br><span class="line">&lt;|im_start|&gt;assistant</span><br><span class="line">SFT stands for ...&lt;|im_end|&gt;</span><br></pre></td></tr></table></figure>
+
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-3.png" alt="chat-training"><br>在训练时，可以看到如下过程：<br><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-6.png" alt="training"></p>
+<p>在推理过程中，仍然需要使用<strong>相同的 chat template</strong> 来封装输入：将多轮对话历史按照规定的格式组织成 Token 序列，让 LLM 能够根据上下文，继续采用预测下一个 Token（Next Token Prediction）的方式生成回复，从而实现多轮对话：<br><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-5.png" alt="inference-training"></p>
+<p>处理函数：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">get_data_ultrachat_200k</span>(<span class="params">config: SFTConfig, tokenizer</span>) -&gt; <span class="type">List</span>[<span class="type">Dict</span>]:</span><br><span class="line">    <span class="keyword">import</span> datasets</span><br><span class="line"></span><br><span class="line">    ultrachat_200k_data: datasets.DatasetDict = datasets.load_dataset(<span class="string">&quot;./data/ultrachat_200k&quot;</span>)</span><br><span class="line"></span><br><span class="line">    train_data = []</span><br><span class="line">    i = <span class="number">0</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        data: <span class="type">List</span> = ultrachat_200k_data[<span class="string">&quot;train_sft&quot;</span>][i][<span class="string">&quot;messages&quot;</span>]</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 前置 system prompt</span></span><br><span class="line">        data.insert(<span class="number">0</span>, &#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;system&quot;</span>, <span class="string">&quot;content&quot;</span>: <span class="string">&quot;You are a helpful assistant.&quot;</span>&#125;)</span><br><span class="line"></span><br><span class="line">        input_ids = tokenizer.apply_chat_template(</span><br><span class="line">            data,</span><br><span class="line">            tokenize=<span class="literal">True</span>,</span><br><span class="line">            add_generation_prompt=<span class="literal">False</span>,</span><br><span class="line">            truncation=<span class="literal">True</span>,</span><br><span class="line">            max_length=<span class="number">2500</span>,</span><br><span class="line">        )</span><br><span class="line"></span><br><span class="line">        train_data.append(&#123;<span class="string">&quot;input_ids&quot;</span>: input_ids&#125;)</span><br><span class="line"></span><br><span class="line">        i += <span class="number">1</span></span><br><span class="line">        <span class="keyword">if</span> i % <span class="number">1000</span> == <span class="number">0</span>:</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">f&quot;已经处理了 <span class="subst">&#123;i&#125;</span> 条数据&quot;</span>)</span><br><span class="line">        <span class="comment"># 仅训练 train_data_size 条数据</span></span><br><span class="line">        <span class="keyword">if</span> i == config.train_data_size:</span><br><span class="line">            <span class="keyword">break</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> train_data</span><br></pre></td></tr></table></figure>
+
+<p><a name="step-2-answer-mask"></a></p>
+<h3 id="第二步：Answer-掩码"><a href="#第二步：Answer-掩码" class="headerlink" title="第二步：Answer 掩码"></a>第二步：Answer 掩码</h3><p>在 SFT 阶段，我们希望模型能够基于用户的问题（或多轮对话历史）进行回答，所以<strong>不应该</strong>对用户输入 prompt 部分的 token 计算损失——只能对 assistant 回答部分的 token 计算损失。<strong>这是 SFT 和预训练之间最本质的区别。</strong></p>
+<p>因此，将数据调用 chat template 处理成以文本表示的对话形式之后，还需要设置 assistant 回答的掩码，后面在计算损失时，仅计算 assistant 回答的损失：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&lt;|im_start|&gt;user  What is SFT?&lt;|im_end|&gt;   &lt;|im_start|&gt;assistant  SFT stands for...&lt;|im_end|&gt;</span><br><span class="line">└──────────────── mask = 0（不计算损失） ────────────────┘└────────── mask = 1（计算损失） ──────────┘</span><br></pre></td></tr></table></figure>
+
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-4.png" alt="answer-mask"><br>掩码的构造方式是定位每一个 assistant 片段——从 <code>&lt;|im_start|&gt;assistant\n</code> 之后的 token 开始，直到（并包含）<code>&lt;|im_end|&gt;</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">create_answer_mask</span>(<span class="params">input_ids: torch.Tensor, tokenizer</span>) -&gt; torch.Tensor:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    构造 0/1 掩码：仅 assistant 回答部分的 token 为 1。</span></span><br><span class="line"><span class="string">    input_ids: [batch_size, seq_len]</span></span><br><span class="line"><span class="string">    returns:   [batch_size, seq_len]</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="comment"># assistant 轮次分隔符的 token id</span></span><br><span class="line">    assistant_header_ids = tokenizer.encode(<span class="string">&quot;&lt;|im_start|&gt;assistant\n&quot;</span>, add_special_tokens=<span class="literal">False</span>)</span><br><span class="line">    im_end_id = tokenizer.encode(<span class="string">&quot;&lt;|im_end|&gt;&quot;</span>, add_special_tokens=<span class="literal">False</span>)[<span class="number">0</span>]</span><br><span class="line">    header_len = <span class="built_in">len</span>(assistant_header_ids)</span><br><span class="line"></span><br><span class="line">    mask = torch.zeros_like(input_ids)</span><br><span class="line">    batch_size, seq_len = input_ids.shape</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> b <span class="keyword">in</span> <span class="built_in">range</span>(batch_size):</span><br><span class="line">        ids = input_ids[b].tolist()</span><br><span class="line">        i = <span class="number">0</span></span><br><span class="line">        <span class="keyword">while</span> i &lt;= seq_len - header_len:</span><br><span class="line">            <span class="comment"># 找到 assistant 头部 -&gt; 掩码回答主体直到 &lt;|im_end|&gt;</span></span><br><span class="line">            <span class="keyword">if</span> ids[i:i + header_len] == assistant_header_ids:</span><br><span class="line">                j = i + header_len</span><br><span class="line">                <span class="keyword">while</span> j &lt; seq_len <span class="keyword">and</span> ids[j] != im_end_id:</span><br><span class="line">                    mask[b, j] = <span class="number">1</span></span><br><span class="line">                    j += <span class="number">1</span></span><br><span class="line">                i = j</span><br><span class="line">            i += <span class="number">1</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> mask</span><br></pre></td></tr></table></figure>
+
+<p><a name="step-3-loss-function"></a></p>
+<h3 id="第三步：损失函数"><a href="#第三步：损失函数" class="headerlink" title="第三步：损失函数"></a>第三步：损失函数</h3><p>监督微调的本质是：<strong>在给定特定 prompt 作为输入的前提下，让模型输出的结果尽可能接近训练数据中的答案。</strong></p>
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-7.png" alt="loss-essence"><br>形式化地说，目标是最大化模型在给定问题时产生目标回答的概率。由于回答是一个 token 序列，该概率可以分解为各步条件概率的乘积（最大似然思想）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">P(Answer | Question) = P(y₁ | Question) · P(y₂ | Question, y₁) · … · P(yₙ | Question, y₁…yₙ₋₁)</span><br></pre></td></tr></table></figure>
+
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-8.png" alt="loss"><br>SFT 的训练目标就是使该乘积最大化。但这里有一个工程上的坑：每个条件概率都是 0~1 之间的数，多个小于 1 的数连续相乘，结果会指数级缩小：</p>
+<ul>
+<li>比如每步平均概率 0.05，20 个 token 之后就是 0.05²⁰ ≈ 9.5 × 10⁻²⁷；</li>
+<li>普通长句几十上百个 token，乘积会迅速跌到计算机浮点数的最小精度以下，变成 0，这叫<strong>数值下溢（underflow）</strong>。</li>
+</ul>
+<p>所以结论很明确：数学定义上是乘积，但<strong>工程代码里绝对不会直接算概率乘积</strong>。实际会利用对数的基本性质 <code>log(a · b) = log a + log b</code>，把乘法全部变成加法，并添加负号，将最大化问题转换成损失函数常用的最小化问题，再除以（掩码后的）总 token 数量，将总 loss 变成平均 loss，即可得到最终的损失函数：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Loss = − (1/N) · Σᵢ log P(yᵢ | Question, y₁…yᵢ₋₁)      （仅对 assistant token 求和）</span><br></pre></td></tr></table></figure>
+
+<p><img src="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/2-2-9.png" alt="loss"><br>实现函数：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">compute_loss</span>(<span class="params">output_logits, target_labels, answer_mask</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    计算（掩码、平均后的）负对数似然损失。</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="comment"># 1、在词表维度上计算 log-softmax</span></span><br><span class="line">    log_probs = torch.nn.functional.log_softmax(output_logits, dim=-<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 2、取出每个 target label 对应的对数概率</span></span><br><span class="line">    target_probs = torch.gather(</span><br><span class="line">        log_probs,</span><br><span class="line">        dim=-<span class="number">1</span>,</span><br><span class="line">        index=target_labels.unsqueeze(-<span class="number">1</span>)</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 3、取负号得到负对数似然</span></span><br><span class="line">    negative_target_probs = -target_probs</span><br><span class="line">    negative_target_probs = negative_target_probs.squeeze(-<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 4、添加掩码：仅 assistant token 贡献损失</span></span><br><span class="line">    losses = torch.mul(negative_target_probs, answer_mask)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 5、统计真实（回答）token 数量</span></span><br><span class="line">    total_tokens_num = answer_mask.<span class="built_in">sum</span>()</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 平均损失：没有 assistant answer 的 batch 会事先被过滤掉，</span></span><br><span class="line">    <span class="comment"># 所以此处的 total_tokens_num 一定大于 0</span></span><br><span class="line">    avg_loss = losses.<span class="built_in">sum</span>() / total_tokens_num</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> avg_loss</span><br></pre></td></tr></table></figure>
+
+<p><a name="step-4-training-loop"></a></p>
+<h3 id="第四步：训练循环"><a href="#第四步：训练循环" class="headerlink" title="第四步：训练循环"></a>第四步：训练循环</h3><p>构建好损失函数后，即可开始编写 train 的主逻辑。大模型微调训练的整体流程与传统 NLP 任务类似，包含如下步骤：</p>
+<ol>
+<li><strong>张量准备</strong>：遍历数据，对 <code>input_ids</code> 进行 padding，获取 input_ids 与 labels；</li>
+<li><strong>模型前向传播</strong>：前向传播，获取 lm head 的 logits；</li>
+<li><strong>损失计算</strong>：对 logits 和 labels 使用损失函数，计算当前 batch 的损失；</li>
+<li><strong>反向传播</strong>：反向传播，计算梯度；</li>
+<li><strong>参数更新</strong>：使用特定的优化器（例如 AdamW）对参数进行更新。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">train</span>(<span class="params">model, tokenizer, config: SFTConfig</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    训练脚本</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    device = config.device</span><br><span class="line">    model.to(device)</span><br><span class="line">    model.train()</span><br><span class="line">    train_data = get_data_ultrachat_200k(config, tokenizer=tokenizer)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 计算有多少个 step</span></span><br><span class="line">    num_steps = <span class="built_in">len</span>(train_data) // config.batch_size \</span><br><span class="line">        <span class="keyword">if</span> <span class="built_in">len</span>(train_data) % config.batch_size == <span class="number">0</span> \</span><br><span class="line">        <span class="keyword">else</span> <span class="built_in">len</span>(train_data) // config.batch_size + <span class="number">1</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 构造 optimizer</span></span><br><span class="line">    optimizer = torch.optim.AdamW(model.parameters(), lr=config.max_learning_rate)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 构造 writer 对象</span></span><br><span class="line">    writer = SummaryWriter(config.log_dir)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">import</span> tqdm</span><br><span class="line">    progress_bar = tqdm.tqdm(total=num_steps)</span><br><span class="line">    train_step_losses = []</span><br><span class="line">    pad_token_id = tokenizer.pad_token_id</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> step <span class="keyword">in</span> <span class="built_in">range</span>(num_steps):</span><br><span class="line">        <span class="comment"># 1、获取当前批次数据，并进行 padding 处理</span></span><br><span class="line">        batch_data = train_data[step * config.batch_size:(step + <span class="number">1</span>) * config.batch_size]</span><br><span class="line">        max_len = <span class="built_in">max</span>([<span class="built_in">len</span>(seqs[<span class="string">&quot;input_ids&quot;</span>]) <span class="keyword">for</span> seqs <span class="keyword">in</span> batch_data])</span><br><span class="line">        padded_data = []</span><br><span class="line">        <span class="keyword">for</span> ids <span class="keyword">in</span> batch_data:</span><br><span class="line">            padding_length = max_len - <span class="built_in">len</span>(ids[<span class="string">&quot;input_ids&quot;</span>])</span><br><span class="line">            padded_sequence = torch.nn.functional.pad(</span><br><span class="line">                torch.tensor(ids[<span class="string">&quot;input_ids&quot;</span>], dtype=torch.long),</span><br><span class="line">                (<span class="number">0</span>, padding_length),</span><br><span class="line">                value=pad_token_id,</span><br><span class="line">            ).tolist()</span><br><span class="line">            padded_data.append(padded_sequence)</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 2、将数据转换为 tensor</span></span><br><span class="line">        padded_data = torch.tensor(padded_data, dtype=torch.long).to(device)</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 3、获取前向传播的 input_ids 与 target_labels（左移一位）</span></span><br><span class="line">        input_ids = padded_data[:, :-<span class="number">1</span>]</span><br><span class="line">        target_labels = padded_data[:, <span class="number">1</span>:]</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 4、算掩码：排除 padding token 与非回答 token</span></span><br><span class="line">        padding_mask = torch.where(input_ids == pad_token_id, <span class="number">0</span>, <span class="number">1</span>)</span><br><span class="line">        answer_mask = create_answer_mask(input_ids, tokenizer)</span><br><span class="line">        final_loss_mask = padding_mask &amp; answer_mask</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 5、前向传播</span></span><br><span class="line">        output_logits = model(input_ids).logits</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 6、计算损失</span></span><br><span class="line">        loss = compute_loss(output_logits, target_labels, final_loss_mask)</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 7、反向传播</span></span><br><span class="line">        loss.backward()</span><br><span class="line">        progress_bar.update(<span class="number">1</span>)</span><br><span class="line">        progress_bar.set_postfix(&#123;<span class="string">&quot;loss&quot;</span>: loss.item()&#125;)</span><br><span class="line">        train_step_losses.append(loss.item())</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 8、学习率更新（余弦退火 + warmup）</span></span><br><span class="line">        current_learning_rate = cosine_decay(</span><br><span class="line">            current_step=step,</span><br><span class="line">            warmup_ratio=config.warmup_ratio,</span><br><span class="line">            min_learning_rate=config.min_learing_rate,</span><br><span class="line">            max_learning_rate=config.max_learning_rate,</span><br><span class="line">            total_steps=num_steps,</span><br><span class="line">        )</span><br><span class="line">        writer.add_scalar(<span class="string">&quot;learning_rate&quot;</span>, current_learning_rate, step)</span><br><span class="line">        <span class="keyword">for</span> param_group <span class="keyword">in</span> optimizer.param_groups:</span><br><span class="line">            param_group[<span class="string">&quot;lr&quot;</span>] = current_learning_rate</span><br><span class="line"></span><br><span class="line">        optimizer.step()</span><br><span class="line">        optimizer.zero_grad()</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 将日志写入 writer</span></span><br><span class="line">        should_log = step % config.log_iter == <span class="number">0</span> <span class="keyword">or</span> step == num_steps - <span class="number">1</span></span><br><span class="line">        <span class="keyword">if</span> should_log:</span><br><span class="line">            <span class="comment"># log 最近 log_iter 步的平均损失</span></span><br><span class="line">            average_loss = train_step_losses[-config.log_iter:]</span><br><span class="line">            writer.add_scalar(<span class="string">&quot;train_loss&quot;</span>, np.mean(average_loss), step)</span><br></pre></td></tr></table></figure>
+
+<p><a name="step-5-inference-verification"></a></p>
+<h3 id="第五步：推理验证"><a href="#第五步：推理验证" class="headerlink" title="第五步：推理验证"></a>第五步：推理验证</h3><p>使用 <code>model.generate()</code> 可以对训练好的模型进行推理测试：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> transformers <span class="keyword">import</span> AutoModelForCausalLM, AutoTokenizer</span><br><span class="line"><span class="keyword">from</span> argparse <span class="keyword">import</span> ArgumentParser</span><br><span class="line"></span><br><span class="line">parser = ArgumentParser()</span><br><span class="line">parser.add_argument(<span class="string">&quot;--prompt&quot;</span>, <span class="built_in">type</span>=<span class="built_in">str</span>)</span><br><span class="line">parser.add_argument(<span class="string">&quot;--model_path&quot;</span>, <span class="built_in">type</span>=<span class="built_in">str</span>)</span><br><span class="line">args = parser.parse_args()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1、加载模型和 tokenizer</span></span><br><span class="line">model = AutoModelForCausalLM.from_pretrained(args.model_path)</span><br><span class="line">tokenizer = AutoTokenizer.from_pretrained(args.model_path)</span><br><span class="line"></span><br><span class="line">model.<span class="built_in">eval</span>()</span><br><span class="line">model.to(<span class="string">&quot;cuda&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2、对 prompt 进行 tokenize</span></span><br><span class="line">prompt = args.prompt</span><br><span class="line"><span class="comment"># 为什么要传入 add_generation_prompt=True？因为我们的掩码当中，对</span></span><br><span class="line"><span class="comment"># &quot;&lt;|im_start|&gt;assistant\n&quot; 这三个 token 没有计算损失。没有计算损失，就意味着</span></span><br><span class="line"><span class="comment"># 模型没有学习到这三个 token 的分布，它学习的是如何沿着这三个 token 回答。</span></span><br><span class="line"><span class="comment"># 所以推理时必须自己补上它们，作为开始生成的提示。</span></span><br><span class="line">message_list = [</span><br><span class="line">    &#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;system&quot;</span>, <span class="string">&quot;content&quot;</span>: <span class="string">&quot;你是一个专业的助手&quot;</span>&#125;,</span><br><span class="line">    &#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;user&quot;</span>, <span class="string">&quot;content&quot;</span>: prompt&#125;,</span><br><span class="line">]</span><br><span class="line">inputs = tokenizer.apply_chat_template(</span><br><span class="line">    message_list,</span><br><span class="line">    tokenize=<span class="literal">True</span>,</span><br><span class="line">    add_generation_prompt=<span class="literal">True</span>,</span><br><span class="line">    return_tensors=<span class="string">&quot;pt&quot;</span>,</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3、调用 generate 方法，进行自回归生成</span></span><br><span class="line">input_ids = inputs[<span class="string">&quot;input_ids&quot;</span>].to(<span class="string">&quot;cuda&quot;</span>)</span><br><span class="line">attention_mask = inputs[<span class="string">&quot;attention_mask&quot;</span>].to(<span class="string">&quot;cuda&quot;</span>)</span><br><span class="line">output_ids = model.generate(</span><br><span class="line">    input_ids=input_ids,</span><br><span class="line">    attention_mask=attention_mask,</span><br><span class="line">    eos_token_id=[<span class="number">151643</span>, <span class="number">151645</span>],</span><br><span class="line">    max_new_tokens=<span class="number">128</span>,</span><br><span class="line">)</span><br><span class="line">res_token_ids = output_ids[<span class="number">0</span>][<span class="built_in">len</span>(input_ids[<span class="number">0</span>]):]</span><br><span class="line"><span class="built_in">print</span>(tokenizer.decode(res_token_ids))</span><br></pre></td></tr></table></figure>
+
+<p><a name="pitfalls-overfitting-and-catastrophic-forgetting"></a></p>
+<h2 id="陷阱：过拟合与灾难性遗忘"><a href="#陷阱：过拟合与灾难性遗忘" class="headerlink" title="陷阱：过拟合与灾难性遗忘"></a>陷阱：过拟合与灾难性遗忘</h2><p>使用 SFT 微调时，如果训练轮次过多、学习率过高，或训练数据规模较小且分布单一，模型可能会过度拟合微调数据：对训练数据相关任务表现较好，但在通用知识、通用指令遵循或训练集外问题上的表现下降。这种现象在一定程度上表现为<strong>灾难性遗忘</strong>——模型原有的通用能力被新任务数据覆盖或削弱。</p>
+<p>解决方案：</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>具体做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>控制训练轮次与学习率</strong></td>
+<td>结合验证集效果进行早停等。对小规模数据，一般可先尝试训练 1–2 个 epoch，再根据验证集和实际效果调整</td>
+</tr>
+<tr>
+<td><strong>构造混合数据</strong></td>
+<td>训练数据中除实际任务所需数据外，还可混入一些通用能力数据，例如适当加入高质量的通用指令数据、通用回答数据，使用混合数据训练，以降低模型对单一任务的过度偏移</td>
+</tr>
+<tr>
+<td><strong>设定两类测评集</strong></td>
+<td>设定任务能力与通用能力两类测评集，在微调后同时评估，避免只优化特定任务而牺牲基础能力</td>
+</tr>
+</tbody></table>
+<p><a name="faq"></a></p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><p><strong>Q1：应该微调 Base 模型还是 Instruct 模型？</strong></p>
+<p>绝大多数应用从 Instruct 模型开始。它已具备良好的指令理解与对话能力，对数据量和训练投入的要求更低。Base 模型仅用于高度定制化场景——任务形式非常特殊，或拥有大量高质量领域数据、目标是深度适配。</p>
+<p><strong>Q2：只有几百条标注数据，值得微调吗？</strong></p>
+<p>先尝试 Prompt Engineering 和 RAG——成本更低，且往往足够。若确实要以极少数据（少于 300 条）微调，请使用 Instruct 模型，将 epoch 控制在 1–2，并混入通用指令数据以避免灾难性遗忘。</p>
+<p><strong>Q3：SFT 与预训练的本质区别是什么？</strong></p>
+<p>损失掩码。预训练对所有 token 计算损失；SFT <strong>只对 assistant 回答部分的 token</strong> 计算损失。模型学到的是”基于 prompt 回答”，而不是”复述 prompt”。</p>
+<p><strong>Q4：为什么损失函数里不直接把 token 概率相乘？</strong></p>
+<p>数值下溢。每个 token 的概率都小于 1，几十个相乘会跌破浮点数精度变成 0。取对数把乘积变成求和，再加负号把最大化变成最小化。</p>
+<p><strong>Q5：推理时为什么需要 <code>add_generation_prompt=True</code>？</strong></p>
+<p>因为 answer 掩码把 <code>&lt;|im_start|&gt;assistant\n</code> 这几个头部 token 排除在损失之外——模型从未学习<strong>生成</strong>它们，只学习在其后<strong>接续回答</strong>。所以推理时必须补上这个头部，作为开始回答的提示。</p>
+<p><strong>Q6：SFT、DPO、RLHF 怎么选？</strong></p>
+<p>有标注的”指令→回答”对、希望模型模仿标准答案，用 SFT。有偏好对（同一 prompt 下更好与更差的回答）、希望以中等成本学习相对偏好，用 DPO。需要最强的行为对齐、且能承担额外的奖励模型训练阶段与流程复杂度，用 RLHF。</p>
+<p><strong>Q7：模型规模怎么选？</strong></p>
+<p>不是”越大越好”。结合任务复杂度、硬件资源、响应速度与部署成本综合选择。多数业务项目以 7B&#x2F;8B 或 14B 的 Instruct 模型为稳妥基线；仅当评测发现复杂推理、长上下文或结构化输出稳定性不足时，再升级到 32B 及以上。</p>
+<p><a name="summary"></a></p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><ul>
+<li><strong>微调将通用 LLM 适配到特定任务、风格、领域或偏好</strong>——但先尝试 Prompt Engineering 与 RAG，并优先以 Instruct 模型为起点。</li>
+<li><strong>整体流程四个阶段</strong>：模型选择 → 数据准备 → 训练 → 验证。模型选型是能力与成本的权衡；数据质量决定模型性能的上限。</li>
+<li><strong>训练方法按目标区分</strong>（SFT 模仿标准答案、DPO 学习相对偏好、RLHF 借助奖励模型对齐），<strong>也按参数更新方式区分</strong>（全参数微调 vs. LoRA&#x2F;QLoRA 等参数高效微调）。</li>
+<li><strong>SFT 实现可归结为几个核心思想</strong>：chat template 将对话转换为 token 序列；answer 掩码把损失限制在 assistant token 上——这是与预训练的本质区别；损失为平均负对数似然（对数求和、绝不直接概率连乘，以避免下溢）；训练循环为标准的 padding → 前向 → 损失 → 反向 → 优化器更新；推理时需补回生成提示。</li>
+<li><strong>警惕过拟合与灾难性遗忘</strong>：控制训练轮次与学习率、混入通用数据、并行评估任务能力与通用能力。</li>
+</ul>
+<link rel="stylesheet" href="/css/folder.css" type="text/css"><script src="/js/folder.js" type="text/javascript" async></script>
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/SFT/" rel="tag"># SFT</a>
+              <a href="/tags/ModelScope/" rel="tag"># ModelScope</a>
+              <a href="/tags/HuggingFace/" rel="tag"># HuggingFace</a>
+              <a href="/tags/Qwen3/" rel="tag"># Qwen3</a>
+              <a href="/tags/Python/" rel="tag"># Python</a>
+              <a href="/tags/Transformers/" rel="tag"># Transformers</a>
+              <a href="/tags/LoRA/" rel="tag"># LoRA</a>
+              <a href="/tags/BaseModel/" rel="tag"># BaseModel</a>
+              <a href="/tags/LLM-%E5%BE%AE%E8%B0%83/" rel="tag"># LLM 微调</a>
+              <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" rel="tag"># 深度学习</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/09/06/LangGraph-From-Zero-to-Graph/" rel="prev" title="LangGraph from Zero: Environment Setup, State Management, and Control Flow in Practice">
+      <i class="fa fa-chevron-left"></i> LangGraph from Zero: Environment Setup, State Management, and Control Flow in Practice
+    </a></div>
+      <div class="post-nav-item">
+    <a href="/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/" rel="next" title="The Annotated SFT: Fine-Tuning Qwen3-0.6B from Scratch">
+      The Annotated SFT: Fine-Tuning Qwen3-0.6B from Scratch <i class="fa fa-chevron-right"></i>
+    </a></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+
+            
+            <div class="post-copyright" style="margin: 0 0 10px 0;">
+              <p class="post-copyright-author" style="margin: 0 0 5px 0 !important;"><strong>Author:</strong> <a href="https://github.com/BODYsuperman" target="_blank">Alex</a></p>
+              <p class="post-copyright-link" style="margin: 0 0 5px 0 !important;"><strong>Article Link:</strong> <a href="https://bodysuperman.github.io/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/" target="_blank">https://bodysuperman.github.io/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/</a></p>
+              <p class="post-copyright-license" style="margin: 0 !important;"><strong>License:</strong> This article is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>. Please credit the original author and include the source link when reposting.</p>
+            </div>
+
+          </div>
+          
+    <div class="comments" id="gitalk-container"></div>
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E8%A8%80"><span class="nav-number">1.</span> <span class="nav-text">引言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF-LLM-%E5%BE%AE%E8%B0%83"><span class="nav-number">2.</span> <span class="nav-text">什么是 LLM 微调</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BE%AE%E8%B0%83%E7%9A%84%E6%95%B4%E4%BD%93%E6%B5%81%E7%A8%8B"><span class="nav-number">3.</span> <span class="nav-text">微调的整体流程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9"><span class="nav-number">3.1.</span> <span class="nav-text">模型选择</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E5%87%86%E5%A4%87"><span class="nav-number">3.2.</span> <span class="nav-text">数据准备</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95"><span class="nav-number">3.3.</span> <span class="nav-text">训练方法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E9%AA%8C%E8%AF%81"><span class="nav-number">3.4.</span> <span class="nav-text">模型验证</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9E%E6%88%98%EF%BC%9A%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B-SFT-Qwen3-0-6B"><span class="nav-number">4.</span> <span class="nav-text">实战：从零开始 SFT Qwen3-0.6B</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%87%86%E5%A4%87%EF%BC%9A%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%95%B0%E6%8D%AE"><span class="nav-number">4.1.</span> <span class="nav-text">准备：模型与数据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9AChat-Template"><span class="nav-number">4.2.</span> <span class="nav-text">第一步：Chat Template</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9AAnswer-%E6%8E%A9%E7%A0%81"><span class="nav-number">4.3.</span> <span class="nav-text">第二步：Answer 掩码</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0"><span class="nav-number">4.4.</span> <span class="nav-text">第三步：损失函数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E8%AE%AD%E7%BB%83%E5%BE%AA%E7%8E%AF"><span class="nav-number">4.5.</span> <span class="nav-text">第四步：训练循环</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%94%E6%AD%A5%EF%BC%9A%E6%8E%A8%E7%90%86%E9%AA%8C%E8%AF%81"><span class="nav-number">4.6.</span> <span class="nav-text">第五步：推理验证</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%B7%E9%98%B1%EF%BC%9A%E8%BF%87%E6%8B%9F%E5%90%88%E4%B8%8E%E7%81%BE%E9%9A%BE%E6%80%A7%E9%81%97%E5%BF%98"><span class="nav-number">5.</span> <span class="nav-text">陷阱：过拟合与灾难性遗忘</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="nav-number">6.</span> <span class="nav-text">常见问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">7.</span> <span class="nav-text">总结</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="AI with Alex"
+      src="/uploads/avatar.jpg">
+  <p class="site-author-name" itemprop="name">AI with Alex</p>
+  <div class="site-description" itemprop="description">Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">66</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/categories/">
+          
+        <span class="site-state-item-count">40</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">101</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/BODYsuperman" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;BODYsuperman" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS Feed → &#x2F;atom.xml"><i class="fas fa-rss fa-fw"></i>RSS Feed</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:meijiaping6@gmail.com" title="Email → mailto:meijiaping6@gmail.com" rel="noopener" target="_blank"><i class="fas fa-envelope fa-fw"></i>Email</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/9644964/alexandar-may-msft?tab=answers&sort=votes" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;9644964&#x2F;alexandar-may-msft?tab&#x3D;answers&amp;sort&#x3D;votes" rel="noopener" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">AI with Alex</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-area"></i>
+    </span>
+      <span class="post-meta-item-text">Symbols count total: </span>
+    <span title="Symbols count total">962k</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+      <span class="post-meta-item-text">Reading time total &asymp;</span>
+    <span title="Reading time total">14:35</span>
+    
+    <!--
+    
+    -->
+</div>
+
+<!--
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a>
+   </div>
+--><script color="0,0,255" opacity="0.5" zIndex="-1" count="99" src="https://cdn.jsdelivr.net/npm/canvas-nest.js@1/dist/canvas-nest.js"></script>
+
+
+
+
+
+
+        
+
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <span class="post-meta-item" id="busuanzi_container_site_uv"  >
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="Total Visitors">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv"  >
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="Total Views">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.css">
+
+<script>
+NexT.utils.loadComments(document.querySelector('#gitalk-container'), () => {
+  NexT.utils.getScript('//cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js', () => {
+    var gitalk = new Gitalk({
+      clientID    : 'Ov23liVJTzqy1rzaDXXM',
+      clientSecret: '5e785a7d46e69f7509e6c2f7730855a55944df33',
+      repo        : 'blog-comment',
+      owner       : 'BODYsuperman',
+      admin       : ['BODYsuperman'],
+      id          : '646e9b72c33b0b36fbce39737830e58b',
+        language: '',
+      distractionFreeMode: true
+    });
+    gitalk.render('gitalk-container');
+  }, window.Gitalk);
+});
+</script>
+<script>
+  // Language switcher flyout: click to toggle (desktop hover handled in CSS),
+  // click outside to close.
+  document.querySelectorAll('.site-lang-switcher').forEach(switcher => {
+    const button = switcher.querySelector('.lang-button');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = switcher.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', () => {
+      switcher.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+
+</body>
+</html>
