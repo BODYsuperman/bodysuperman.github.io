@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, AI with Alex</rights>
   <subtitle>Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V</subtitle>
   <title>AI with Alex's Blog</title>
-  <updated>2026-09-20T04:00:00.000Z</updated>
+  <updated>2026-10-09T04:00:00.000Z</updated>
   <entry>
     <author>
       <name>AI with Alex</name>
@@ -30,6 +30,7 @@
     <category term="LoRA" scheme="https://bodysuperman.github.io/tags/LoRA/"/>
     <category term="Deep Learning" scheme="https://bodysuperman.github.io/tags/Deep-Learning/"/>
     <category term="BaseModel" scheme="https://bodysuperman.github.io/tags/BaseModel/"/>
+    <category term="CUDA" scheme="https://bodysuperman.github.io/tags/CUDA/"/>
     <id>https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/</id>
     <link href="https://bodysuperman.github.io/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/"/>
     <published>2026-09-20T04:00:00.000Z</published>
@@ -50,7 +51,7 @@
 <li><a href="#step-2-answer-mask">Step 2: Answer Mask</a>]]>
     </summary>
     <title>The Annotated SFT: Fine-Tuning Qwen3-0.6B from Scratch</title>
-    <updated>2026-09-20T04:00:00.000Z</updated>
+    <updated>2026-10-09T04:00:00.000Z</updated>
   </entry>
   <entry>
     <author>
@@ -66,6 +67,7 @@
     <category term="Transformers" scheme="https://bodysuperman.github.io/tags/Transformers/"/>
     <category term="LoRA" scheme="https://bodysuperman.github.io/tags/LoRA/"/>
     <category term="BaseModel" scheme="https://bodysuperman.github.io/tags/BaseModel/"/>
+    <category term="CUDA" scheme="https://bodysuperman.github.io/tags/CUDA/"/>
     <category term="LLM 微调" scheme="https://bodysuperman.github.io/tags/LLM-%E5%BE%AE%E8%B0%83/"/>
     <category term="深度学习" scheme="https://bodysuperman.github.io/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"/>
     <id>https://bodysuperman.github.io/zh-CN/2026/09/20/The-Annotated-SFT-Fine-Tuning-Qwen3-0-6B-from-Scratch/</id>
@@ -97,94 +99,7 @@
 </ul>]]>
     </summary>
     <title>SFT 全注解：从零开始微调 Qwen3-0.6B</title>
-    <updated>2026-09-20T04:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>AI with Alex</name>
-    </author>
-    <category term="AI" scheme="https://bodysuperman.github.io/categories/AI/"/>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI/AI-Agent/"/>
-    <category term="LangGraph" scheme="https://bodysuperman.github.io/categories/AI/AI-Agent/LangGraph/"/>
-    <category term="LangChain" scheme="https://bodysuperman.github.io/tags/LangChain/"/>
-    <category term="LangGraph" scheme="https://bodysuperman.github.io/tags/LangGraph/"/>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
-    <category term="Workflow" scheme="https://bodysuperman.github.io/tags/Workflow/"/>
-    <category term="State Machine" scheme="https://bodysuperman.github.io/tags/State-Machine/"/>
-    <id>https://bodysuperman.github.io/2026/09/06/LangGraph-From-Zero-to-Graph/</id>
-    <link href="https://bodysuperman.github.io/2026/09/06/LangGraph-From-Zero-to-Graph/"/>
-    <published>2026-09-06T02:00:00.000Z</published>
-    <summary>
-      <![CDATA[<ul>
-<li><a href="#introduction">Introduction</a></li>
-<li><a href="#environment-setup">Environment Setup</a><ul>
-<li><a href="#miniconda-and-conda-env">Installing Miniconda and Creating the Environment</a></li>
-<li><a href="#dependencies-and-api-key">Installing Dependencies and Configuring API Keys</a></li>
-<li><a href="#verification-checklist">Verification and Checklist</a></li>
-</ul>
-</li>
-<li><a href="#what-is-langgraph">What Is LangGraph</a><ul>
-<li><a href="#langchain-vs-langgraph">LangChain vs. LangGraph</a></li>
-</ul>
-</li>
-<li><a href="#core-concepts">Core Concepts: The Three Elements and the Runtime Model</a><ul>
-<li><a href="#state-node-edge">State, Node, Edge</a></li>
-<li><a href="#superstep-execution-model">The Superstep Execution Model</a></li>
-<li><a href="#checkpoint-snapshots">The Checkpoint Snapshot Sequence</a></li>
-</ul>
-</li>
-<li><a href="#graph-api-vs-functional-api">Graph API vs Functional API</a></li>
-<li><a href="#first-graph">Your First Graph: Define, Compile, Invoke</a><ul>
-<li><a href="#define-compile-invoke">Building a State Graph in Three Steps</a></li>
-<li><a href="#graph-visualization">Graph Visualization</a></li>
-</ul>
-</li>
-<li><a href="#state-management">State Management</a><ul>
-<li><a href="#defining-state-schema">Three Ways to Define a Schema</a></li>
-<li><a href="#schema-validation-behavior">Validation Behavior Compared</a></li>
-<li><a href="#state-reducers">State Reducers: How Updates Are Merged</a></li>
-<li><a href="#default-overwrite-and-overwrite">Default Overwrite Behavior and the Overwrite Wrapper</a></li>
-<li><a href="#multi-schema">Multi Schema: Input, Output, and Private State</a></li>
-<li><a href="#predefined-states">Predefined States: MessagesState and AgentState</a></li>
-</ul>
-</li>
-<li><a href="#control-flow">Control Flow</a><ul>
-<li><a href="#sequential-structure">Sequential Structure</a></li>
-<li><a href="#branching">Branching</a><ul>
-<li><a href="#parallel-nodes">Parallel Nodes</a></li>
-<li><a href="#conditional-edges">Conditional Branching: add_conditional_edges</a></li>
-<li><a href="#deferred-nodes">Deferred Nodes: defer</a></li>
-<li><a href="#dynamic-fan-out-send">Dynamic Fan-out: Send</a></li>
-<li><a href="#command-goto">Dynamic Jumping: Command(goto)</a></li>
-</ul>
-</li>
-<li><a href="#fan-in">Fan-in: Merging Multiple Branches</a><ul>
-<li><a href="#static-fan-in">Static Fan-in: AND Trigger vs. OR Trigger</a></li>
-<li><a href="#mapreduce">Dynamic Fan-in: The MapReduce Pattern</a></li>
-</ul>
-</li>
-<li><a href="#loops">Loops: The ReAct Pattern</a><ul>
-<li><a href="#react-static-vs-dynamic">Static vs. Dynamic Implementation</a></li>
-<li><a href="#recursion-limit">Recursion Limits and Graceful Exit</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a href="#edges-summary">Edges: A Systematic Summary</a></li>
-<li><a href="#fault-tolerance">Node Execution and Fault Tolerance</a><ul>
-<li><a href="#retry-policy">Retries: RetryPolicy</a></li>
-<li><a href="#default-retry-rules">Default Retry Rules: default_retry_on</a></li>
-<li><a href="#timeout-and-error-handling">Timeouts and Error Handling</a></li>
-<li><a href="#node-caching">Node Caching: CachePolicy</a></li>
-</ul>
-</li>
-<li><a href="#best-practices">Best Practices</a></li>
-<li><a href="#faq">FAQ</a></li>
-<li><a href="#summary">Summary</a></li>
-</ul>]]>
-    </summary>
-    <title>LangGraph from Zero: Environment Setup, State Management, and Control Flow in Practice</title>
-    <updated>2026-09-27T02:00:00.000Z</updated>
+    <updated>2026-10-09T04:00:00.000Z</updated>
   </entry>
   <entry>
     <author>
@@ -271,6 +186,93 @@
 </ul>]]>
     </summary>
     <title>LangGraph 从零开始：环境搭建、状态管理与控制流实战</title>
+    <updated>2026-09-27T02:00:00.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>AI with Alex</name>
+    </author>
+    <category term="AI" scheme="https://bodysuperman.github.io/categories/AI/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI/AI-Agent/"/>
+    <category term="LangGraph" scheme="https://bodysuperman.github.io/categories/AI/AI-Agent/LangGraph/"/>
+    <category term="LangChain" scheme="https://bodysuperman.github.io/tags/LangChain/"/>
+    <category term="LangGraph" scheme="https://bodysuperman.github.io/tags/LangGraph/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
+    <category term="Workflow" scheme="https://bodysuperman.github.io/tags/Workflow/"/>
+    <category term="State Machine" scheme="https://bodysuperman.github.io/tags/State-Machine/"/>
+    <id>https://bodysuperman.github.io/2026/09/06/LangGraph-From-Zero-to-Graph/</id>
+    <link href="https://bodysuperman.github.io/2026/09/06/LangGraph-From-Zero-to-Graph/"/>
+    <published>2026-09-06T02:00:00.000Z</published>
+    <summary>
+      <![CDATA[<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#environment-setup">Environment Setup</a><ul>
+<li><a href="#miniconda-and-conda-env">Installing Miniconda and Creating the Environment</a></li>
+<li><a href="#dependencies-and-api-key">Installing Dependencies and Configuring API Keys</a></li>
+<li><a href="#verification-checklist">Verification and Checklist</a></li>
+</ul>
+</li>
+<li><a href="#what-is-langgraph">What Is LangGraph</a><ul>
+<li><a href="#langchain-vs-langgraph">LangChain vs. LangGraph</a></li>
+</ul>
+</li>
+<li><a href="#core-concepts">Core Concepts: The Three Elements and the Runtime Model</a><ul>
+<li><a href="#state-node-edge">State, Node, Edge</a></li>
+<li><a href="#superstep-execution-model">The Superstep Execution Model</a></li>
+<li><a href="#checkpoint-snapshots">The Checkpoint Snapshot Sequence</a></li>
+</ul>
+</li>
+<li><a href="#graph-api-vs-functional-api">Graph API vs Functional API</a></li>
+<li><a href="#first-graph">Your First Graph: Define, Compile, Invoke</a><ul>
+<li><a href="#define-compile-invoke">Building a State Graph in Three Steps</a></li>
+<li><a href="#graph-visualization">Graph Visualization</a></li>
+</ul>
+</li>
+<li><a href="#state-management">State Management</a><ul>
+<li><a href="#defining-state-schema">Three Ways to Define a Schema</a></li>
+<li><a href="#schema-validation-behavior">Validation Behavior Compared</a></li>
+<li><a href="#state-reducers">State Reducers: How Updates Are Merged</a></li>
+<li><a href="#default-overwrite-and-overwrite">Default Overwrite Behavior and the Overwrite Wrapper</a></li>
+<li><a href="#multi-schema">Multi Schema: Input, Output, and Private State</a></li>
+<li><a href="#predefined-states">Predefined States: MessagesState and AgentState</a></li>
+</ul>
+</li>
+<li><a href="#control-flow">Control Flow</a><ul>
+<li><a href="#sequential-structure">Sequential Structure</a></li>
+<li><a href="#branching">Branching</a><ul>
+<li><a href="#parallel-nodes">Parallel Nodes</a></li>
+<li><a href="#conditional-edges">Conditional Branching: add_conditional_edges</a></li>
+<li><a href="#deferred-nodes">Deferred Nodes: defer</a></li>
+<li><a href="#dynamic-fan-out-send">Dynamic Fan-out: Send</a></li>
+<li><a href="#command-goto">Dynamic Jumping: Command(goto)</a></li>
+</ul>
+</li>
+<li><a href="#fan-in">Fan-in: Merging Multiple Branches</a><ul>
+<li><a href="#static-fan-in">Static Fan-in: AND Trigger vs. OR Trigger</a></li>
+<li><a href="#mapreduce">Dynamic Fan-in: The MapReduce Pattern</a></li>
+</ul>
+</li>
+<li><a href="#loops">Loops: The ReAct Pattern</a><ul>
+<li><a href="#react-static-vs-dynamic">Static vs. Dynamic Implementation</a></li>
+<li><a href="#recursion-limit">Recursion Limits and Graceful Exit</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#edges-summary">Edges: A Systematic Summary</a></li>
+<li><a href="#fault-tolerance">Node Execution and Fault Tolerance</a><ul>
+<li><a href="#retry-policy">Retries: RetryPolicy</a></li>
+<li><a href="#default-retry-rules">Default Retry Rules: default_retry_on</a></li>
+<li><a href="#timeout-and-error-handling">Timeouts and Error Handling</a></li>
+<li><a href="#node-caching">Node Caching: CachePolicy</a></li>
+</ul>
+</li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#summary">Summary</a></li>
+</ul>]]>
+    </summary>
+    <title>LangGraph from Zero: Environment Setup, State Management, and Control Flow in Practice</title>
     <updated>2026-09-27T02:00:00.000Z</updated>
   </entry>
   <entry>
@@ -382,6 +384,67 @@
     <category term="Developer Tools" scheme="https://bodysuperman.github.io/tags/Developer-Tools/"/>
     <category term="Coding Agent" scheme="https://bodysuperman.github.io/tags/Coding-Agent/"/>
     <category term="MCP‑Protocol" scheme="https://bodysuperman.github.io/tags/MCP%E2%80%91Protocol/"/>
+    <id>https://bodysuperman.github.io/zh-CN/2026/08/23/Deep%E2%80%91Dive-Advanced-Tips-for-Claude-Code/</id>
+    <link href="https://bodysuperman.github.io/zh-CN/2026/08/23/Deep%E2%80%91Dive-Advanced-Tips-for-Claude-Code/"/>
+    <published>2026-08-23T04:48:28.000Z</published>
+    <summary>
+      <![CDATA[<ul>
+<li><a href="#introduction">引言</a></li>
+<li><a href="#the-big-picture-seven-layers-of-extension">全局视角：七层扩展体系</a></li>
+<li><a href="#choosing-the-right-model">选择合适的模型</a><ul>
+<li><a href="#model-comparison">模型对比</a></li>
+<li><a href="#four-ways-to-switch-models">四种切换模型的方式</a></li>
+<li><a href="#settings-file-hierarchy">配置文件层级</a></li>
+</ul>
+</li>
+<li><a href="#core-configuration">核心配置</a><ul>
+<li><a href="#settings-json-permissions-and-defaults">settings.json：权限与默认设置</a></li>
+<li><a href="#claude-md-the-project-handbook">CLAUDE.md：项目手册</a></li>
+<li><a href="#three-layers-of-memory">三层记忆系统</a></li>
+<li><a href="#claudeignore">.claudeignore</a></li>
+</ul>
+</li>
+<li><a href="#daily-commands-and-interactions">日常命令与交互</a><ul>
+<li><a href="#slash-command-cheat-sheet">斜杠命令速查表</a></li>
+<li><a href="#the-four-commands-you-must-master">必须掌握的四个命令</a></li>
+<li><a href="#keyboard-shortcuts">快捷键</a></li>
+<li><a href="#power-interactions">高级交互：!、@ 与图片</a></li>
+</ul>
+</li>
+<li><a href="#the-right-workflow-explore-plan-implement-commit">正确的工作流：探索、规划、实现、提交</a><ul>
+<li><a href="#plan-mode-and-the-three-operating-modes">Plan 模式与三种运行模式</a></li>
+<li><a href="#when-to-plan-and-when-to-just-do-it">何时规划，何时直接动手</a></li>
+<li><a href="#walkthrough-building-a-hello-api-with-express">实战演练：用 Express 构建一个 Hello API</a></li>
+</ul>
+</li>
+<li><a href="#best-practices">最佳实践</a><ul>
+<li><a href="#prompt-writing-principles">提示词编写原则</a></li>
+<li><a href="#context-management">上下文管理</a></li>
+<li><a href="#git-is-your-save-point">Git 是你的存档点</a></li>
+<li><a href="#controlling-costs">控制成本</a></li>
+<li><a href="#working-in-large-codebases">在大型代码库中工作</a></li>
+<li><a href="#three-overlooked-advanced-tips">三个容易被忽视的进阶技巧</a></li>
+</ul>
+</li>
+<li><a href="#starter-kit-for-new-projects">新项目启动套件</a></li>
+<li><a href="#faq">常见问题</a></li>
+<li><a href="#summary">总结</a></li>
+</ul>]]>
+    </summary>
+    <title>深入理解与进阶技巧：Claude Code</title>
+    <updated>2026-09-01T16:00:00.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>AI with Alex</name>
+    </author>
+    <category term="AI" scheme="https://bodysuperman.github.io/categories/AI/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
+    <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
+    <category term="Claude Code" scheme="https://bodysuperman.github.io/tags/Claude-Code/"/>
+    <category term="Developer Tools" scheme="https://bodysuperman.github.io/tags/Developer-Tools/"/>
+    <category term="Coding Agent" scheme="https://bodysuperman.github.io/tags/Coding-Agent/"/>
+    <category term="MCP‑Protocol" scheme="https://bodysuperman.github.io/tags/MCP%E2%80%91Protocol/"/>
     <id>https://bodysuperman.github.io/2026/08/23/Deep%E2%80%91Dive-Advanced-Tips-for-Claude-Code/</id>
     <link href="https://bodysuperman.github.io/2026/08/23/Deep%E2%80%91Dive-Advanced-Tips-for-Claude-Code/"/>
     <published>2026-08-23T04:48:28.000Z</published>
@@ -432,67 +495,6 @@
     <title>
       <![CDATA[Deep‑Dive & Advanced Tips for Claude Code]]>
     </title>
-    <updated>2026-09-01T16:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>AI with Alex</name>
-    </author>
-    <category term="AI" scheme="https://bodysuperman.github.io/categories/AI/"/>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
-    <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
-    <category term="Claude Code" scheme="https://bodysuperman.github.io/tags/Claude-Code/"/>
-    <category term="Developer Tools" scheme="https://bodysuperman.github.io/tags/Developer-Tools/"/>
-    <category term="Coding Agent" scheme="https://bodysuperman.github.io/tags/Coding-Agent/"/>
-    <category term="MCP‑Protocol" scheme="https://bodysuperman.github.io/tags/MCP%E2%80%91Protocol/"/>
-    <id>https://bodysuperman.github.io/zh-CN/2026/08/23/Deep%E2%80%91Dive-Advanced-Tips-for-Claude-Code/</id>
-    <link href="https://bodysuperman.github.io/zh-CN/2026/08/23/Deep%E2%80%91Dive-Advanced-Tips-for-Claude-Code/"/>
-    <published>2026-08-23T04:48:28.000Z</published>
-    <summary>
-      <![CDATA[<ul>
-<li><a href="#introduction">引言</a></li>
-<li><a href="#the-big-picture-seven-layers-of-extension">全局视角：七层扩展体系</a></li>
-<li><a href="#choosing-the-right-model">选择合适的模型</a><ul>
-<li><a href="#model-comparison">模型对比</a></li>
-<li><a href="#four-ways-to-switch-models">四种切换模型的方式</a></li>
-<li><a href="#settings-file-hierarchy">配置文件层级</a></li>
-</ul>
-</li>
-<li><a href="#core-configuration">核心配置</a><ul>
-<li><a href="#settings-json-permissions-and-defaults">settings.json：权限与默认设置</a></li>
-<li><a href="#claude-md-the-project-handbook">CLAUDE.md：项目手册</a></li>
-<li><a href="#three-layers-of-memory">三层记忆系统</a></li>
-<li><a href="#claudeignore">.claudeignore</a></li>
-</ul>
-</li>
-<li><a href="#daily-commands-and-interactions">日常命令与交互</a><ul>
-<li><a href="#slash-command-cheat-sheet">斜杠命令速查表</a></li>
-<li><a href="#the-four-commands-you-must-master">必须掌握的四个命令</a></li>
-<li><a href="#keyboard-shortcuts">快捷键</a></li>
-<li><a href="#power-interactions">高级交互：!、@ 与图片</a></li>
-</ul>
-</li>
-<li><a href="#the-right-workflow-explore-plan-implement-commit">正确的工作流：探索、规划、实现、提交</a><ul>
-<li><a href="#plan-mode-and-the-three-operating-modes">Plan 模式与三种运行模式</a></li>
-<li><a href="#when-to-plan-and-when-to-just-do-it">何时规划，何时直接动手</a></li>
-<li><a href="#walkthrough-building-a-hello-api-with-express">实战演练：用 Express 构建一个 Hello API</a></li>
-</ul>
-</li>
-<li><a href="#best-practices">最佳实践</a><ul>
-<li><a href="#prompt-writing-principles">提示词编写原则</a></li>
-<li><a href="#context-management">上下文管理</a></li>
-<li><a href="#git-is-your-save-point">Git 是你的存档点</a></li>
-<li><a href="#controlling-costs">控制成本</a></li>
-<li><a href="#working-in-large-codebases">在大型代码库中工作</a></li>
-<li><a href="#three-overlooked-advanced-tips">三个容易被忽视的进阶技巧</a></li>
-</ul>
-</li>
-<li><a href="#starter-kit-for-new-projects">新项目启动套件</a></li>
-<li><a href="#faq">常见问题</a></li>
-<li><a href="#summary">总结</a></li>
-</ul>]]>
-    </summary>
-    <title>深入理解与进阶技巧：Claude Code</title>
     <updated>2026-09-01T16:00:00.000Z</updated>
   </entry>
   <entry>
@@ -668,62 +670,6 @@
     <category term="Agent Engineering" scheme="https://bodysuperman.github.io/tags/Agent-Engineering/"/>
     <category term="Tool Calling" scheme="https://bodysuperman.github.io/tags/Tool-Calling/"/>
     <category term="Agent Evaluation" scheme="https://bodysuperman.github.io/tags/Agent-Evaluation/"/>
-    <id>https://bodysuperman.github.io/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/</id>
-    <link href="https://bodysuperman.github.io/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/"/>
-    <published>2026-06-17T07:09:38.000Z</published>
-    <summary>
-      <![CDATA[<ul>
-<li><a href="#introduction">引言</a></li>
-<li><a href="#what-the-three-layer-model-of-agent-intelligence">是什么：Agent 智能的三层模型</a></li>
-<li><a href="#tools-the-agents-hands-feet-and-senses">工具：Agent 的手脚与感官</a><ul>
-<li><a href="#tool-classification-five-categories">工具分类：五大类别</a></li>
-<li><a href="#universal-principles-of-tool-design">工具设计的通用原则</a></li>
-<li><a href="#the-mcp-ecosystem-and-the-challenge-of-tool-selection">MCP 生态与工具选择的挑战</a></li>
-<li><a href="#execution-security-proposer-reviewer-and-sidecar">执行安全：提案者-审核者与 Sidecar</a></li>
-<li><a href="#event-driven-asynchronous-agents">事件驱动的异步 Agent</a></li>
-<li><a href="#proactive-tool-discovery-and-skills">主动工具发现与技能</a></li>
-</ul>
-</li>
-<li><a href="#coding-agent-code-as-the-meta-capability">编程 Agent：代码作为元能力</a><ul>
-<li><a href="#the-seven-core-tools-and-the-file-system-hub">七大核心工具与文件系统枢纽</a></li>
-<li><a href="#security-the-lethal-triad-and-trust-boundaries">安全：致命三角与信任边界</a></li>
-<li><a href="#harness-engineering-for-coding-agents">编程 Agent 的 Harness 工程</a></li>
-<li><a href="#failure-and-error-recovery">失败与错误恢复</a></li>
-<li><a href="#six-directions-of-code-as-meta-capability">代码作为元能力的六个方向</a></li>
-</ul>
-</li>
-<li><a href="#evaluation-knowing-whether-it-actually-works">评估：如何知道它到底行不行</a><ul>
-<li><a href="#a-concrete-example">一个具体例子</a></li>
-<li><a href="#automated-evaluation-environments">自动化评估环境</a></li>
-<li><a href="#designing-evaluation-datasets">设计评估数据集</a></li>
-<li><a href="#the-metrics-system-passk-vs-passk">指标体系：Pass@k 与 Pass^k</a></li>
-<li><a href="#llm-as-a-judge-and-rubrics">LLM-as-a-Judge 与评分标准</a></li>
-<li><a href="#pairwise-comparison-and-model-ranking">成对比较与模型排名</a></li>
-<li><a href="#statistical-significance">统计显著性</a></li>
-<li><a href="#from-benchmark-to-system-improvement">从基准测试到系统改进</a></li>
-</ul>
-</li>
-<li><a href="#example-an-end-to-end-mini-case">示例：一个端到端的迷你案例</a></li>
-<li><a href="#best-practices">最佳实践</a></li>
-<li><a href="#faq">常见问题</a></li>
-<li><a href="#summary">总结</a></li>
-<li><a href="#appendix">附录</a></li>
-</ul>]]>
-    </summary>
-    <title>从能力到智能：AI Agent 的工具、编程与评估</title>
-    <updated>2026-07-24T07:09:38.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>AI with Alex</name>
-    </author>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI-Agent/"/>
-    <category term="AI Engineering" scheme="https://bodysuperman.github.io/categories/AI-Agent/AI-Engineering/"/>
-    <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
-    <category term="Coding Agent" scheme="https://bodysuperman.github.io/tags/Coding-Agent/"/>
-    <category term="Agent Engineering" scheme="https://bodysuperman.github.io/tags/Agent-Engineering/"/>
-    <category term="Tool Calling" scheme="https://bodysuperman.github.io/tags/Tool-Calling/"/>
-    <category term="Agent Evaluation" scheme="https://bodysuperman.github.io/tags/Agent-Evaluation/"/>
     <id>https://bodysuperman.github.io/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/</id>
     <link href="https://bodysuperman.github.io/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/"/>
     <published>2026-06-17T07:09:38.000Z</published>
@@ -773,54 +719,57 @@
     <author>
       <name>AI with Alex</name>
     </author>
-    <category term="AI" scheme="https://bodysuperman.github.io/categories/AI/"/>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI/AI-Agent/"/>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI-Agent/"/>
+    <category term="AI Engineering" scheme="https://bodysuperman.github.io/categories/AI-Agent/AI-Engineering/"/>
     <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
-    <category term="Context Engineering" scheme="https://bodysuperman.github.io/tags/Context-Engineering/"/>
-    <category term="RAG" scheme="https://bodysuperman.github.io/tags/RAG/"/>
-    <category term="Memory" scheme="https://bodysuperman.github.io/tags/Memory/"/>
-    <id>https://bodysuperman.github.io/zh-CN/2026/06/10/Building-AI-Agents-From-Context-to-Memory/</id>
-    <link href="https://bodysuperman.github.io/zh-CN/2026/06/10/Building-AI-Agents-From-Context-to-Memory/"/>
-    <published>2026-06-10T07:09:38.000Z</published>
+    <category term="Coding Agent" scheme="https://bodysuperman.github.io/tags/Coding-Agent/"/>
+    <category term="Agent Engineering" scheme="https://bodysuperman.github.io/tags/Agent-Engineering/"/>
+    <category term="Tool Calling" scheme="https://bodysuperman.github.io/tags/Tool-Calling/"/>
+    <category term="Agent Evaluation" scheme="https://bodysuperman.github.io/tags/Agent-Evaluation/"/>
+    <id>https://bodysuperman.github.io/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/</id>
+    <link href="https://bodysuperman.github.io/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/"/>
+    <published>2026-06-17T07:09:38.000Z</published>
     <summary>
       <![CDATA[<ul>
 <li><a href="#introduction">引言</a></li>
-<li><a href="#what-is-an-ai-agent">什么是 AI Agent</a><ul>
-<li><a href="#the-core-formula-llm-context-tools">核心公式：LLM + 上下文 + 工具</a></li>
-<li><a href="#the-react-loop-how-agents-actually-work">ReAct 循环：Agent 的实际运作方式</a></li>
+<li><a href="#what-the-three-layer-model-of-agent-intelligence">是什么：Agent 智能的三层模型</a></li>
+<li><a href="#tools-the-agents-hands-feet-and-senses">工具：Agent 的手脚与感官</a><ul>
+<li><a href="#tool-classification-five-categories">工具分类：五大类别</a></li>
+<li><a href="#universal-principles-of-tool-design">工具设计的通用原则</a></li>
+<li><a href="#the-mcp-ecosystem-and-the-challenge-of-tool-selection">MCP 生态与工具选择的挑战</a></li>
+<li><a href="#execution-security-proposer-reviewer-and-sidecar">执行安全：提案者-审核者与 Sidecar</a></li>
+<li><a href="#event-driven-asynchronous-agents">事件驱动的异步 Agent</a></li>
+<li><a href="#proactive-tool-discovery-and-skills">主动工具发现与技能</a></li>
 </ul>
 </li>
-<li><a href="#context-engineering-the-ceiling-of-agent-capability">上下文工程：Agent 能力的天花板</a><ul>
-<li><a href="#context-at-the-api-level-static-prefix-dynamic-trajectory">API 层面的上下文：静态前缀 + 动态轨迹</a></li>
-<li><a href="#kv-cache-why-prefix-stability-matters">KV Cache：为什么前缀稳定性至关重要</a></li>
-<li><a href="#prompt-engineering-writing-the-agents-operating-manual">提示词工程：编写 Agent 的操作手册</a></li>
-<li><a href="#agent-skills-load-knowledge-on-demand">Agent 技能：按需加载知识</a></li>
-<li><a href="#agent-status-bar-from-implicit-state-to-explicit-knowledge">Agent 状态栏：从隐式状态到显式知识</a></li>
-<li><a href="#context-compression-when-less-is-more">上下文压缩：少即是多</a></li>
+<li><a href="#coding-agent-code-as-the-meta-capability">编程 Agent：代码作为元能力</a><ul>
+<li><a href="#the-seven-core-tools-and-the-file-system-hub">七大核心工具与文件系统枢纽</a></li>
+<li><a href="#security-the-lethal-triad-and-trust-boundaries">安全：致命三角与信任边界</a></li>
+<li><a href="#harness-engineering-for-coding-agents">编程 Agent 的 Harness 工程</a></li>
+<li><a href="#failure-and-error-recovery">失败与错误恢复</a></li>
+<li><a href="#six-directions-of-code-as-meta-capability">代码作为元能力的六个方向</a></li>
 </ul>
 </li>
-<li><a href="#from-context-to-memory-making-agents-remember">从上下文到记忆：让 Agent 拥有记忆力</a><ul>
-<li><a href="#user-memory-building-a-model-of-the-user">用户记忆：构建用户模型</a></li>
-<li><a href="#four-storage-formats-from-simple-notes-to-advanced-json-cards">四种存储格式：从简单笔记到高级 JSON 卡片</a></li>
-<li><a href="#rag-giving-agents-a-knowledge-base">RAG：为 Agent 赋予知识库</a></li>
-<li><a href="#beyond-flat-text-structured-indexing-and-agentic-rag">超越扁平文本：结构化索引与 Agentic RAG</a></li>
-<li><a href="#contextual-retrieval-fixing-chunking-at-the-root">上下文检索：从根源解决分块问题</a></li>
-<li><a href="#the-two-tier-memory-architecture">两层记忆架构</a></li>
+<li><a href="#evaluation-knowing-whether-it-actually-works">评估：如何知道它到底行不行</a><ul>
+<li><a href="#a-concrete-example">一个具体例子</a></li>
+<li><a href="#automated-evaluation-environments">自动化评估环境</a></li>
+<li><a href="#designing-evaluation-datasets">设计评估数据集</a></li>
+<li><a href="#the-metrics-system-passk-vs-passk">指标体系：Pass@k 与 Pass^k</a></li>
+<li><a href="#llm-as-a-judge-and-rubrics">LLM-as-a-Judge 与评分标准</a></li>
+<li><a href="#pairwise-comparison-and-model-ranking">成对比较与模型排名</a></li>
+<li><a href="#statistical-significance">统计显著性</a></li>
+<li><a href="#from-benchmark-to-system-improvement">从基准测试到系统改进</a></li>
 </ul>
 </li>
-<li><a href="#harness-engineering-reliability-beyond-the-demo">Harness 工程：超越 Demo 的可靠性</a><ul>
-<li><a href="#constrain-verify-correct-the-three-safety-layers">约束、验证、纠正：三层安全保障</a></li>
-<li><a href="#workflow-vs-autonomous-choosing-the-right-pattern">工作流 vs. 自主模式：选择正确的模式</a></li>
-</ul>
-</li>
+<li><a href="#example-an-end-to-end-mini-case">示例：一个端到端的迷你案例</a></li>
 <li><a href="#best-practices">最佳实践</a></li>
 <li><a href="#faq">常见问题</a></li>
 <li><a href="#summary">总结</a></li>
+<li><a href="#appendix">附录</a></li>
 </ul>]]>
     </summary>
-    <title>构建 AI Agent：从上下文到记忆</title>
-    <updated>2026-07-23T07:09:38.000Z</updated>
+    <title>从能力到智能：AI Agent 的工具、编程与评估</title>
+    <updated>2026-07-24T07:09:38.000Z</updated>
   </entry>
   <entry>
     <author>
@@ -873,6 +822,59 @@
 </ul>]]>
     </summary>
     <title>Building AI Agents: From Context to Memory</title>
+    <updated>2026-07-23T07:09:38.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>AI with Alex</name>
+    </author>
+    <category term="AI" scheme="https://bodysuperman.github.io/categories/AI/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI/AI-Agent/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
+    <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
+    <category term="Context Engineering" scheme="https://bodysuperman.github.io/tags/Context-Engineering/"/>
+    <category term="RAG" scheme="https://bodysuperman.github.io/tags/RAG/"/>
+    <category term="Memory" scheme="https://bodysuperman.github.io/tags/Memory/"/>
+    <id>https://bodysuperman.github.io/zh-CN/2026/06/10/Building-AI-Agents-From-Context-to-Memory/</id>
+    <link href="https://bodysuperman.github.io/zh-CN/2026/06/10/Building-AI-Agents-From-Context-to-Memory/"/>
+    <published>2026-06-10T07:09:38.000Z</published>
+    <summary>
+      <![CDATA[<ul>
+<li><a href="#introduction">引言</a></li>
+<li><a href="#what-is-an-ai-agent">什么是 AI Agent</a><ul>
+<li><a href="#the-core-formula-llm-context-tools">核心公式：LLM + 上下文 + 工具</a></li>
+<li><a href="#the-react-loop-how-agents-actually-work">ReAct 循环：Agent 的实际运作方式</a></li>
+</ul>
+</li>
+<li><a href="#context-engineering-the-ceiling-of-agent-capability">上下文工程：Agent 能力的天花板</a><ul>
+<li><a href="#context-at-the-api-level-static-prefix-dynamic-trajectory">API 层面的上下文：静态前缀 + 动态轨迹</a></li>
+<li><a href="#kv-cache-why-prefix-stability-matters">KV Cache：为什么前缀稳定性至关重要</a></li>
+<li><a href="#prompt-engineering-writing-the-agents-operating-manual">提示词工程：编写 Agent 的操作手册</a></li>
+<li><a href="#agent-skills-load-knowledge-on-demand">Agent 技能：按需加载知识</a></li>
+<li><a href="#agent-status-bar-from-implicit-state-to-explicit-knowledge">Agent 状态栏：从隐式状态到显式知识</a></li>
+<li><a href="#context-compression-when-less-is-more">上下文压缩：少即是多</a></li>
+</ul>
+</li>
+<li><a href="#from-context-to-memory-making-agents-remember">从上下文到记忆：让 Agent 拥有记忆力</a><ul>
+<li><a href="#user-memory-building-a-model-of-the-user">用户记忆：构建用户模型</a></li>
+<li><a href="#four-storage-formats-from-simple-notes-to-advanced-json-cards">四种存储格式：从简单笔记到高级 JSON 卡片</a></li>
+<li><a href="#rag-giving-agents-a-knowledge-base">RAG：为 Agent 赋予知识库</a></li>
+<li><a href="#beyond-flat-text-structured-indexing-and-agentic-rag">超越扁平文本：结构化索引与 Agentic RAG</a></li>
+<li><a href="#contextual-retrieval-fixing-chunking-at-the-root">上下文检索：从根源解决分块问题</a></li>
+<li><a href="#the-two-tier-memory-architecture">两层记忆架构</a></li>
+</ul>
+</li>
+<li><a href="#harness-engineering-reliability-beyond-the-demo">Harness 工程：超越 Demo 的可靠性</a><ul>
+<li><a href="#constrain-verify-correct-the-three-safety-layers">约束、验证、纠正：三层安全保障</a></li>
+<li><a href="#workflow-vs-autonomous-choosing-the-right-pattern">工作流 vs. 自主模式：选择正确的模式</a></li>
+</ul>
+</li>
+<li><a href="#best-practices">最佳实践</a></li>
+<li><a href="#faq">常见问题</a></li>
+<li><a href="#summary">总结</a></li>
+</ul>]]>
+    </summary>
+    <title>构建 AI Agent：从上下文到记忆</title>
     <updated>2026-07-23T07:09:38.000Z</updated>
   </entry>
   <entry>
@@ -993,57 +995,6 @@
     <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
     <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
     <category term="MultiModal" scheme="https://bodysuperman.github.io/tags/MultiModal/"/>
-    <id>https://bodysuperman.github.io/zh-CN/2026/05/11/A-Multimodal-AI-Agent-Application-AI-Private-Chef/</id>
-    <link href="https://bodysuperman.github.io/zh-CN/2026/05/11/A-Multimodal-AI-Agent-Application-AI-Private-Chef/"/>
-    <published>2026-05-11T04:48:28.000Z</published>
-    <summary>
-      <![CDATA[<ul>
-<li><a href="#introduction">引言</a></li>
-<li><a href="#what-are-we-building">我们要构建什么？</a><ul>
-<li><a href="#feature-overview">功能概览</a></li>
-<li><a href="#architecture-overview">架构概览</a></li>
-</ul>
-</li>
-<li><a href="#implementation-strategy">实现策略</a><ul>
-<li><a href="#model-selection">模型选择</a></li>
-<li><a href="#tool-selection">工具选择</a></li>
-<li><a href="#memory-strategy">记忆策略</a></li>
-<li><a href="#system-prompt-design">系统提示词设计</a></li>
-</ul>
-</li>
-<li><a href="#prototyping-in-jupyter">在 Jupyter 中制作原型</a><ul>
-<li><a href="#environment-configuration">环境配置</a></li>
-<li><a href="#dependencies">依赖</a></li>
-<li><a href="#loading-configuration">加载配置</a></li>
-<li><a href="#defining-tools">定义工具</a></li>
-<li><a href="#initializing-the-multimodal-model">初始化多模态模型</a></li>
-<li><a href="#memory-management">记忆管理</a></li>
-<li><a href="#creating-the-agent">创建 Agent</a></li>
-<li><a href="#testing-with-image-input">图片输入测试</a></li>
-<li><a href="#testing-conversation-memory">对话记忆测试</a></li>
-</ul>
-</li>
-<li><a href="#deploying-with-langgraph-and-langsmith">使用 LangGraph 与 LangSmith 部署</a><ul>
-<li><a href="#langsmith-setup">LangSmith 配置</a></li>
-<li><a href="#developing-the-agent">开发 Agent</a></li>
-<li><a href="#local-deployment-with-langgraph-cli">使用 LangGraph CLI 本地部署</a></li>
-<li><a href="#testing-in-langsmith-studio">在 LangSmith Studio 中测试</a>]]>
-    </summary>
-    <title>多模态 AI Agent 应用实战：AI 私厨</title>
-    <updated>2026-06-09T16:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>AI with Alex</name>
-    </author>
-    <category term="Python" scheme="https://bodysuperman.github.io/categories/Python/"/>
-    <category term="AI" scheme="https://bodysuperman.github.io/categories/Python/AI/"/>
-    <category term="LangChain" scheme="https://bodysuperman.github.io/tags/LangChain/"/>
-    <category term="LangSmith" scheme="https://bodysuperman.github.io/tags/LangSmith/"/>
-    <category term="LangGraph" scheme="https://bodysuperman.github.io/tags/LangGraph/"/>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
-    <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
-    <category term="MultiModal" scheme="https://bodysuperman.github.io/tags/MultiModal/"/>
     <id>https://bodysuperman.github.io/2026/05/11/A-Multimodal-AI-Agent-Application-AI-Private-Chef/</id>
     <link href="https://bodysuperman.github.io/2026/05/11/A-Multimodal-AI-Agent-Application-AI-Private-Chef/"/>
     <published>2026-05-11T04:48:28.000Z</published>
@@ -1081,6 +1032,57 @@
 <li><a href="#testing-in-langsmith-studio">Testing in LangSmith Studio</a>]]>
     </summary>
     <title>A Multimodal AI Agent Application: AI Private Chef</title>
+    <updated>2026-06-09T16:00:00.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>AI with Alex</name>
+    </author>
+    <category term="Python" scheme="https://bodysuperman.github.io/categories/Python/"/>
+    <category term="AI" scheme="https://bodysuperman.github.io/categories/Python/AI/"/>
+    <category term="LangChain" scheme="https://bodysuperman.github.io/tags/LangChain/"/>
+    <category term="LangSmith" scheme="https://bodysuperman.github.io/tags/LangSmith/"/>
+    <category term="LangGraph" scheme="https://bodysuperman.github.io/tags/LangGraph/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
+    <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
+    <category term="MultiModal" scheme="https://bodysuperman.github.io/tags/MultiModal/"/>
+    <id>https://bodysuperman.github.io/zh-CN/2026/05/11/A-Multimodal-AI-Agent-Application-AI-Private-Chef/</id>
+    <link href="https://bodysuperman.github.io/zh-CN/2026/05/11/A-Multimodal-AI-Agent-Application-AI-Private-Chef/"/>
+    <published>2026-05-11T04:48:28.000Z</published>
+    <summary>
+      <![CDATA[<ul>
+<li><a href="#introduction">引言</a></li>
+<li><a href="#what-are-we-building">我们要构建什么？</a><ul>
+<li><a href="#feature-overview">功能概览</a></li>
+<li><a href="#architecture-overview">架构概览</a></li>
+</ul>
+</li>
+<li><a href="#implementation-strategy">实现策略</a><ul>
+<li><a href="#model-selection">模型选择</a></li>
+<li><a href="#tool-selection">工具选择</a></li>
+<li><a href="#memory-strategy">记忆策略</a></li>
+<li><a href="#system-prompt-design">系统提示词设计</a></li>
+</ul>
+</li>
+<li><a href="#prototyping-in-jupyter">在 Jupyter 中制作原型</a><ul>
+<li><a href="#environment-configuration">环境配置</a></li>
+<li><a href="#dependencies">依赖</a></li>
+<li><a href="#loading-configuration">加载配置</a></li>
+<li><a href="#defining-tools">定义工具</a></li>
+<li><a href="#initializing-the-multimodal-model">初始化多模态模型</a></li>
+<li><a href="#memory-management">记忆管理</a></li>
+<li><a href="#creating-the-agent">创建 Agent</a></li>
+<li><a href="#testing-with-image-input">图片输入测试</a></li>
+<li><a href="#testing-conversation-memory">对话记忆测试</a></li>
+</ul>
+</li>
+<li><a href="#deploying-with-langgraph-and-langsmith">使用 LangGraph 与 LangSmith 部署</a><ul>
+<li><a href="#langsmith-setup">LangSmith 配置</a></li>
+<li><a href="#developing-the-agent">开发 Agent</a></li>
+<li><a href="#local-deployment-with-langgraph-cli">使用 LangGraph CLI 本地部署</a></li>
+<li><a href="#testing-in-langsmith-studio">在 LangSmith Studio 中测试</a>]]>
+    </summary>
+    <title>多模态 AI Agent 应用实战：AI 私厨</title>
     <updated>2026-06-09T16:00:00.000Z</updated>
   </entry>
 </feed>
