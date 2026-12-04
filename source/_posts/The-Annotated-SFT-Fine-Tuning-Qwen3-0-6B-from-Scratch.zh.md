@@ -1,7 +1,7 @@
 ---
 title: "SFT 全注解：从零开始微调 Qwen3-0.6B"
 date: 2026-9-20 12:00:00
-updated: 2026-9-20 12:00:00
+updated: 2026-10-09 12:00:00
 comments: true
 lang: zh-CN
 categories:
@@ -18,6 +18,7 @@ tags:
   - LoRA
   - 深度学习
   - BaseModel
+  - CUDA
 ---
 
 - [引言](#introduction)

@@ -1,7 +1,7 @@
 ---
 title: "The Annotated SFT: Fine-Tuning Qwen3-0.6B from Scratch"
 date: 2026-9-20 12:00:00
-updated: 2026-9-20 12:00:00
+updated: 2026-10-09 12:00:00
 comments: true
 categories:
   - AI
@@ -20,6 +20,7 @@ tags:
   - LoRA
   - Deep Learning
   - BaseModel
+  - CUDA
 ---
 
 - [Introduction](#introduction)
