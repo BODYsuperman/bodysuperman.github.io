@@ -286,55 +286,6 @@
     <category term="Skills" scheme="https://bodysuperman.github.io/tags/Skills/"/>
     <category term="Developer Tools" scheme="https://bodysuperman.github.io/tags/Developer-Tools/"/>
     <category term="Automation" scheme="https://bodysuperman.github.io/tags/Automation/"/>
-    <id>https://bodysuperman.github.io/2026/08/30/Build-your-own-AI-Skills/</id>
-    <link href="https://bodysuperman.github.io/2026/08/30/Build-your-own-AI-Skills/"/>
-    <published>2026-08-30T01:32:54.000Z</published>
-    <summary>
-      <![CDATA[<ul>
-<li><a href="#introduction">Introduction</a></li>
-<li><a href="#what-is-a-skill">What Is a Skill</a></li>
-<li><a href="#why-skills-matter">Why Skills Matter</a></li>
-<li><a href="#anatomy-of-a-skill">Anatomy of a Skill</a><ul>
-<li><a href="#the-skill-md-file">The SKILL.md File</a></li>
-<li><a href="#the-supporting-cast">The Supporting Cast</a></li>
-</ul>
-</li>
-<li><a href="#build-your-own-from-simple-to-complete">Build Your Own: From Simple to Complete</a><ul>
-<li><a href="#git-commit-messages-just-skill-md">Git Commit Messages: Just SKILL.md</a></li>
-<li><a href="#api-endpoint-generator-add-a-config">API Endpoint Generator: Add a Config</a></li>
-<li><a href="#react-component-generator-scripts-and-templates">React Component Generator: Scripts and Templates</a></li>
-<li><a href="#security-audit-reference-documents">Security Audit: Reference Documents</a></li>
-<li><a href="#which-structure-do-you-need">Which Structure Do You Need?</a></li>
-</ul>
-</li>
-<li><a href="#find-ready-made-skills">Find Ready-Made Skills</a><ul>
-<li><a href="#official-libraries">Official Libraries</a></li>
-<li><a href="#the-skills-cli">The Skills CLI</a></li>
-<li><a href="#community-libraries">Community Libraries</a></li>
-<li><a href="#safety-before-you-install">Safety Before You Install</a></li>
-</ul>
-</li>
-<li><a href="#integrating-skills-into-your-workflow">Integrating Skills Into Your Workflow</a></li>
-<li><a href="#iterating-and-versioning">Iterating and Versioning</a></li>
-<li><a href="#best-practices">Best Practices</a></li>
-<li><a href="#faq">FAQ</a></li>
-<li><a href="#summary">Summary</a></li>
-</ul>]]>
-    </summary>
-    <title>Build Your Own AI Skills</title>
-    <updated>2026-09-25T16:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>AI with Alex</name>
-    </author>
-    <category term="AI" scheme="https://bodysuperman.github.io/categories/AI/"/>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
-    <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
-    <category term="Claude Code" scheme="https://bodysuperman.github.io/tags/Claude-Code/"/>
-    <category term="Skills" scheme="https://bodysuperman.github.io/tags/Skills/"/>
-    <category term="Developer Tools" scheme="https://bodysuperman.github.io/tags/Developer-Tools/"/>
-    <category term="Automation" scheme="https://bodysuperman.github.io/tags/Automation/"/>
     <id>https://bodysuperman.github.io/zh-CN/2026/08/30/Build-your-own-AI-Skills/</id>
     <link href="https://bodysuperman.github.io/zh-CN/2026/08/30/Build-your-own-AI-Skills/"/>
     <published>2026-08-30T01:32:54.000Z</published>
@@ -371,6 +322,55 @@
 </ul>]]>
     </summary>
     <title>搭建属于你自己的AI技能</title>
+    <updated>2026-09-25T16:00:00.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>AI with Alex</name>
+    </author>
+    <category term="AI" scheme="https://bodysuperman.github.io/categories/AI/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
+    <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
+    <category term="Claude Code" scheme="https://bodysuperman.github.io/tags/Claude-Code/"/>
+    <category term="Skills" scheme="https://bodysuperman.github.io/tags/Skills/"/>
+    <category term="Developer Tools" scheme="https://bodysuperman.github.io/tags/Developer-Tools/"/>
+    <category term="Automation" scheme="https://bodysuperman.github.io/tags/Automation/"/>
+    <id>https://bodysuperman.github.io/2026/08/30/Build-your-own-AI-Skills/</id>
+    <link href="https://bodysuperman.github.io/2026/08/30/Build-your-own-AI-Skills/"/>
+    <published>2026-08-30T01:32:54.000Z</published>
+    <summary>
+      <![CDATA[<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#what-is-a-skill">What Is a Skill</a></li>
+<li><a href="#why-skills-matter">Why Skills Matter</a></li>
+<li><a href="#anatomy-of-a-skill">Anatomy of a Skill</a><ul>
+<li><a href="#the-skill-md-file">The SKILL.md File</a></li>
+<li><a href="#the-supporting-cast">The Supporting Cast</a></li>
+</ul>
+</li>
+<li><a href="#build-your-own-from-simple-to-complete">Build Your Own: From Simple to Complete</a><ul>
+<li><a href="#git-commit-messages-just-skill-md">Git Commit Messages: Just SKILL.md</a></li>
+<li><a href="#api-endpoint-generator-add-a-config">API Endpoint Generator: Add a Config</a></li>
+<li><a href="#react-component-generator-scripts-and-templates">React Component Generator: Scripts and Templates</a></li>
+<li><a href="#security-audit-reference-documents">Security Audit: Reference Documents</a></li>
+<li><a href="#which-structure-do-you-need">Which Structure Do You Need?</a></li>
+</ul>
+</li>
+<li><a href="#find-ready-made-skills">Find Ready-Made Skills</a><ul>
+<li><a href="#official-libraries">Official Libraries</a></li>
+<li><a href="#the-skills-cli">The Skills CLI</a></li>
+<li><a href="#community-libraries">Community Libraries</a></li>
+<li><a href="#safety-before-you-install">Safety Before You Install</a></li>
+</ul>
+</li>
+<li><a href="#integrating-skills-into-your-workflow">Integrating Skills Into Your Workflow</a></li>
+<li><a href="#iterating-and-versioning">Iterating and Versioning</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#summary">Summary</a></li>
+</ul>]]>
+    </summary>
+    <title>Build Your Own AI Skills</title>
     <updated>2026-09-25T16:00:00.000Z</updated>
   </entry>
   <entry>
@@ -555,64 +555,6 @@
     <category term="Multimodal AI" scheme="https://bodysuperman.github.io/tags/Multimodal-AI/"/>
     <category term="Autonomous Agents" scheme="https://bodysuperman.github.io/tags/Autonomous-Agents/"/>
     <category term="Generative AI" scheme="https://bodysuperman.github.io/tags/Generative-AI/"/>
-    <id>https://bodysuperman.github.io/zh-CN/2026/06/25/From-Post-Training-to-Real-Time-Perception-Self-Evolving-Agents-and-Multimodal-Interaction/</id>
-    <link href="https://bodysuperman.github.io/zh-CN/2026/06/25/From-Post-Training-to-Real-Time-Perception-Self-Evolving-Agents-and-Multimodal-Interaction/"/>
-    <published>2026-06-25T07:09:38.000Z</published>
-    <summary>
-      <![CDATA[<ul>
-<li><a href="#introduction">引言</a><ul>
-<li><a href="#capability-paradox">能力悖论</a></li>
-<li><a href="#three-acts">本文三幕</a></li>
-</ul>
-</li>
-<li><a href="#post-training">后训练：将能力烘焙进参数</a><ul>
-<li><a href="#three-stage-pipeline">三阶段流水线</a></li>
-<li><a href="#sft-rl-comparison">SFT 记忆，RL 泛化</a></li>
-<li><a href="#sft-vs-rl-decision">何时选择 SFT 还是 RL</a></li>
-<li><a href="#reward-design">奖励设计：从标量到生成式</a></li>
-<li><a href="#rlvp">RLVP：奖励结果，惩罚路径</a></li>
-<li><a href="#data-environment">数据和环境比算法更重要</a></li>
-<li><a href="#practical-takeaway-post-training">实践要点</a></li>
-</ul>
-</li>
-<li><a href="#self-evolving">自进化智能体：从经验中学习</a><ul>
-<li><a href="#preserving-vs-learning">保存经验不等于学习</a></li>
-<li><a href="#three-layer-verification">三层验证</a></li>
-<li><a href="#four-update-carriers">四种更新载体</a></li>
-<li><a href="#dual-loop-architecture">双循环架构</a></li>
-<li><a href="#done-not-progress">完成不等于进步</a></li>
-<li><a href="#safety-boundaries">持续进化的安全边界</a></li>
-</ul>
-</li>
-<li><a href="#realtime-multimodal">实时感知与多模态交互</a><ul>
-<li><a href="#why-realtime">为什么实时性改变一切</a></li>
-<li><a href="#voice-evolution">语音：从级联到端到端再到全双工</a></li>
-<li><a href="#computer-use">计算机操作：感知-思考-行动循环</a></li>
-<li><a href="#robotics">机器人：VLA、动作分块与 Sim2Real</a></li>
-<li><a href="#fast-slow">统一主题：快-慢架构</a></li>
-</ul>
-</li>
-<li><a href="#full-stack">整合：现代智能体的全栈</a></li>
-<li><a href="#best-practices">最佳实践</a></li>
-<li><a href="#faq">常见问题</a></li>
-<li><a href="#summary">总结</a></li>
-</ul>]]>
-    </summary>
-    <title>从后训练到实时感知：自进化智能体与多模态交互</title>
-    <updated>2026-07-25T07:09:38.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>AI with Alex</name>
-    </author>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI-Agent/"/>
-    <category term="AI Engineering" scheme="https://bodysuperman.github.io/categories/AI-Agent/AI-Engineering/"/>
-    <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
-    <category term="Post Training" scheme="https://bodysuperman.github.io/tags/Post-Training/"/>
-    <category term="Agent Evolution" scheme="https://bodysuperman.github.io/tags/Agent-Evolution/"/>
-    <category term="Multimodal AI" scheme="https://bodysuperman.github.io/tags/Multimodal-AI/"/>
-    <category term="Autonomous Agents" scheme="https://bodysuperman.github.io/tags/Autonomous-Agents/"/>
-    <category term="Generative AI" scheme="https://bodysuperman.github.io/tags/Generative-AI/"/>
     <id>https://bodysuperman.github.io/2026/06/25/From-Post-Training-to-Real-Time-Perception-Self-Evolving-Agents-and-Multimodal-Interaction/</id>
     <link href="https://bodysuperman.github.io/2026/06/25/From-Post-Training-to-Real-Time-Perception-Self-Evolving-Agents-and-Multimodal-Interaction/"/>
     <published>2026-06-25T07:09:38.000Z</published>
@@ -666,54 +608,56 @@
     <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI-Agent/"/>
     <category term="AI Engineering" scheme="https://bodysuperman.github.io/categories/AI-Agent/AI-Engineering/"/>
     <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
-    <category term="Coding Agent" scheme="https://bodysuperman.github.io/tags/Coding-Agent/"/>
-    <category term="Agent Engineering" scheme="https://bodysuperman.github.io/tags/Agent-Engineering/"/>
-    <category term="Tool Calling" scheme="https://bodysuperman.github.io/tags/Tool-Calling/"/>
-    <category term="Agent Evaluation" scheme="https://bodysuperman.github.io/tags/Agent-Evaluation/"/>
-    <id>https://bodysuperman.github.io/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/</id>
-    <link href="https://bodysuperman.github.io/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/"/>
-    <published>2026-06-17T07:09:38.000Z</published>
+    <category term="Post Training" scheme="https://bodysuperman.github.io/tags/Post-Training/"/>
+    <category term="Agent Evolution" scheme="https://bodysuperman.github.io/tags/Agent-Evolution/"/>
+    <category term="Multimodal AI" scheme="https://bodysuperman.github.io/tags/Multimodal-AI/"/>
+    <category term="Autonomous Agents" scheme="https://bodysuperman.github.io/tags/Autonomous-Agents/"/>
+    <category term="Generative AI" scheme="https://bodysuperman.github.io/tags/Generative-AI/"/>
+    <id>https://bodysuperman.github.io/zh-CN/2026/06/25/From-Post-Training-to-Real-Time-Perception-Self-Evolving-Agents-and-Multimodal-Interaction/</id>
+    <link href="https://bodysuperman.github.io/zh-CN/2026/06/25/From-Post-Training-to-Real-Time-Perception-Self-Evolving-Agents-and-Multimodal-Interaction/"/>
+    <published>2026-06-25T07:09:38.000Z</published>
     <summary>
       <![CDATA[<ul>
-<li><a href="#introduction">引言</a></li>
-<li><a href="#what-the-three-layer-model-of-agent-intelligence">是什么：Agent 智能的三层模型</a></li>
-<li><a href="#tools-the-agents-hands-feet-and-senses">工具：Agent 的手脚与感官</a><ul>
-<li><a href="#tool-classification-five-categories">工具分类：五大类别</a></li>
-<li><a href="#universal-principles-of-tool-design">工具设计的通用原则</a></li>
-<li><a href="#the-mcp-ecosystem-and-the-challenge-of-tool-selection">MCP 生态与工具选择的挑战</a></li>
-<li><a href="#execution-security-proposer-reviewer-and-sidecar">执行安全：提案者-审核者与 Sidecar</a></li>
-<li><a href="#event-driven-asynchronous-agents">事件驱动的异步 Agent</a></li>
-<li><a href="#proactive-tool-discovery-and-skills">主动工具发现与技能</a></li>
+<li><a href="#introduction">引言</a><ul>
+<li><a href="#capability-paradox">能力悖论</a></li>
+<li><a href="#three-acts">本文三幕</a></li>
 </ul>
 </li>
-<li><a href="#coding-agent-code-as-the-meta-capability">编程 Agent：代码作为元能力</a><ul>
-<li><a href="#the-seven-core-tools-and-the-file-system-hub">七大核心工具与文件系统枢纽</a></li>
-<li><a href="#security-the-lethal-triad-and-trust-boundaries">安全：致命三角与信任边界</a></li>
-<li><a href="#harness-engineering-for-coding-agents">编程 Agent 的 Harness 工程</a></li>
-<li><a href="#failure-and-error-recovery">失败与错误恢复</a></li>
-<li><a href="#six-directions-of-code-as-meta-capability">代码作为元能力的六个方向</a></li>
+<li><a href="#post-training">后训练：将能力烘焙进参数</a><ul>
+<li><a href="#three-stage-pipeline">三阶段流水线</a></li>
+<li><a href="#sft-rl-comparison">SFT 记忆，RL 泛化</a></li>
+<li><a href="#sft-vs-rl-decision">何时选择 SFT 还是 RL</a></li>
+<li><a href="#reward-design">奖励设计：从标量到生成式</a></li>
+<li><a href="#rlvp">RLVP：奖励结果，惩罚路径</a></li>
+<li><a href="#data-environment">数据和环境比算法更重要</a></li>
+<li><a href="#practical-takeaway-post-training">实践要点</a></li>
 </ul>
 </li>
-<li><a href="#evaluation-knowing-whether-it-actually-works">评估：如何知道它到底行不行</a><ul>
-<li><a href="#a-concrete-example">一个具体例子</a></li>
-<li><a href="#automated-evaluation-environments">自动化评估环境</a></li>
-<li><a href="#designing-evaluation-datasets">设计评估数据集</a></li>
-<li><a href="#the-metrics-system-passk-vs-passk">指标体系：Pass@k 与 Pass^k</a></li>
-<li><a href="#llm-as-a-judge-and-rubrics">LLM-as-a-Judge 与评分标准</a></li>
-<li><a href="#pairwise-comparison-and-model-ranking">成对比较与模型排名</a></li>
-<li><a href="#statistical-significance">统计显著性</a></li>
-<li><a href="#from-benchmark-to-system-improvement">从基准测试到系统改进</a></li>
+<li><a href="#self-evolving">自进化智能体：从经验中学习</a><ul>
+<li><a href="#preserving-vs-learning">保存经验不等于学习</a></li>
+<li><a href="#three-layer-verification">三层验证</a></li>
+<li><a href="#four-update-carriers">四种更新载体</a></li>
+<li><a href="#dual-loop-architecture">双循环架构</a></li>
+<li><a href="#done-not-progress">完成不等于进步</a></li>
+<li><a href="#safety-boundaries">持续进化的安全边界</a></li>
 </ul>
 </li>
-<li><a href="#example-an-end-to-end-mini-case">示例：一个端到端的迷你案例</a></li>
+<li><a href="#realtime-multimodal">实时感知与多模态交互</a><ul>
+<li><a href="#why-realtime">为什么实时性改变一切</a></li>
+<li><a href="#voice-evolution">语音：从级联到端到端再到全双工</a></li>
+<li><a href="#computer-use">计算机操作：感知-思考-行动循环</a></li>
+<li><a href="#robotics">机器人：VLA、动作分块与 Sim2Real</a></li>
+<li><a href="#fast-slow">统一主题：快-慢架构</a></li>
+</ul>
+</li>
+<li><a href="#full-stack">整合：现代智能体的全栈</a></li>
 <li><a href="#best-practices">最佳实践</a></li>
 <li><a href="#faq">常见问题</a></li>
 <li><a href="#summary">总结</a></li>
-<li><a href="#appendix">附录</a></li>
 </ul>]]>
     </summary>
-    <title>从能力到智能：AI Agent 的工具、编程与评估</title>
-    <updated>2026-07-24T07:09:38.000Z</updated>
+    <title>从后训练到实时感知：自进化智能体与多模态交互</title>
+    <updated>2026-07-25T07:09:38.000Z</updated>
   </entry>
   <entry>
     <author>
@@ -775,54 +719,57 @@
     <author>
       <name>AI with Alex</name>
     </author>
-    <category term="AI" scheme="https://bodysuperman.github.io/categories/AI/"/>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI/AI-Agent/"/>
-    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI-Agent/"/>
+    <category term="AI Engineering" scheme="https://bodysuperman.github.io/categories/AI-Agent/AI-Engineering/"/>
     <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
-    <category term="Context Engineering" scheme="https://bodysuperman.github.io/tags/Context-Engineering/"/>
-    <category term="RAG" scheme="https://bodysuperman.github.io/tags/RAG/"/>
-    <category term="Memory" scheme="https://bodysuperman.github.io/tags/Memory/"/>
-    <id>https://bodysuperman.github.io/2026/06/10/Building-AI-Agents-From-Context-to-Memory/</id>
-    <link href="https://bodysuperman.github.io/2026/06/10/Building-AI-Agents-From-Context-to-Memory/"/>
-    <published>2026-06-10T07:09:38.000Z</published>
+    <category term="Coding Agent" scheme="https://bodysuperman.github.io/tags/Coding-Agent/"/>
+    <category term="Agent Engineering" scheme="https://bodysuperman.github.io/tags/Agent-Engineering/"/>
+    <category term="Tool Calling" scheme="https://bodysuperman.github.io/tags/Tool-Calling/"/>
+    <category term="Agent Evaluation" scheme="https://bodysuperman.github.io/tags/Agent-Evaluation/"/>
+    <id>https://bodysuperman.github.io/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/</id>
+    <link href="https://bodysuperman.github.io/zh-CN/2026/06/17/From-Capability-to-Intelligence-Tools-Coding-and-Evaluation-in-AI-Agents/"/>
+    <published>2026-06-17T07:09:38.000Z</published>
     <summary>
       <![CDATA[<ul>
-<li><a href="#introduction">Introduction</a></li>
-<li><a href="#what-is-an-ai-agent">What Is an AI Agent</a><ul>
-<li><a href="#the-core-formula-llm-context-tools">The Core Formula: LLM + Context + Tools</a></li>
-<li><a href="#the-react-loop-how-agents-actually-work">The ReAct Loop: How Agents Actually Work</a></li>
+<li><a href="#introduction">引言</a></li>
+<li><a href="#what-the-three-layer-model-of-agent-intelligence">是什么：Agent 智能的三层模型</a></li>
+<li><a href="#tools-the-agents-hands-feet-and-senses">工具：Agent 的手脚与感官</a><ul>
+<li><a href="#tool-classification-five-categories">工具分类：五大类别</a></li>
+<li><a href="#universal-principles-of-tool-design">工具设计的通用原则</a></li>
+<li><a href="#the-mcp-ecosystem-and-the-challenge-of-tool-selection">MCP 生态与工具选择的挑战</a></li>
+<li><a href="#execution-security-proposer-reviewer-and-sidecar">执行安全：提案者-审核者与 Sidecar</a></li>
+<li><a href="#event-driven-asynchronous-agents">事件驱动的异步 Agent</a></li>
+<li><a href="#proactive-tool-discovery-and-skills">主动工具发现与技能</a></li>
 </ul>
 </li>
-<li><a href="#context-engineering-the-ceiling-of-agent-capability">Context Engineering: The Ceiling of Agent Capability</a><ul>
-<li><a href="#context-at-the-api-level-static-prefix-dynamic-trajectory">Context at the API Level: Static Prefix + Dynamic Trajectory</a></li>
-<li><a href="#kv-cache-why-prefix-stability-matters">KV Cache: Why Prefix Stability Matters</a></li>
-<li><a href="#prompt-engineering-writing-the-agents-operating-manual">Prompt Engineering: Writing the Agent’s Operating Manual</a></li>
-<li><a href="#agent-skills-load-knowledge-on-demand">Agent Skills: Load Knowledge On Demand</a></li>
-<li><a href="#agent-status-bar-from-implicit-state-to-explicit-knowledge">Agent Status Bar: From Implicit State to Explicit Knowledge</a></li>
-<li><a href="#context-compression-when-less-is-more">Context Compression: When Less Is More</a></li>
+<li><a href="#coding-agent-code-as-the-meta-capability">编程 Agent：代码作为元能力</a><ul>
+<li><a href="#the-seven-core-tools-and-the-file-system-hub">七大核心工具与文件系统枢纽</a></li>
+<li><a href="#security-the-lethal-triad-and-trust-boundaries">安全：致命三角与信任边界</a></li>
+<li><a href="#harness-engineering-for-coding-agents">编程 Agent 的 Harness 工程</a></li>
+<li><a href="#failure-and-error-recovery">失败与错误恢复</a></li>
+<li><a href="#six-directions-of-code-as-meta-capability">代码作为元能力的六个方向</a></li>
 </ul>
 </li>
-<li><a href="#from-context-to-memory-making-agents-remember">From Context to Memory: Making Agents Remember</a><ul>
-<li><a href="#user-memory-building-a-model-of-the-user">User Memory: Building a Model of the User</a></li>
-<li><a href="#four-storage-formats-from-simple-notes-to-advanced-json-cards">Four Storage Formats: From Simple Notes to Advanced JSON Cards</a></li>
-<li><a href="#rag-giving-agents-a-knowledge-base">RAG: Giving Agents a Knowledge Base</a></li>
-<li><a href="#beyond-flat-text-structured-indexing-and-agentic-rag">Beyond Flat Text: Structured Indexing and Agentic RAG</a></li>
-<li><a href="#contextual-retrieval-fixing-chunking-at-the-root">Contextual Retrieval: Fixing Chunking at the Root</a></li>
-<li><a href="#the-two-tier-memory-architecture">The Two-Tier Memory Architecture</a></li>
+<li><a href="#evaluation-knowing-whether-it-actually-works">评估：如何知道它到底行不行</a><ul>
+<li><a href="#a-concrete-example">一个具体例子</a></li>
+<li><a href="#automated-evaluation-environments">自动化评估环境</a></li>
+<li><a href="#designing-evaluation-datasets">设计评估数据集</a></li>
+<li><a href="#the-metrics-system-passk-vs-passk">指标体系：Pass@k 与 Pass^k</a></li>
+<li><a href="#llm-as-a-judge-and-rubrics">LLM-as-a-Judge 与评分标准</a></li>
+<li><a href="#pairwise-comparison-and-model-ranking">成对比较与模型排名</a></li>
+<li><a href="#statistical-significance">统计显著性</a></li>
+<li><a href="#from-benchmark-to-system-improvement">从基准测试到系统改进</a></li>
 </ul>
 </li>
-<li><a href="#harness-engineering-reliability-beyond-the-demo">Harness Engineering: Reliability Beyond the Demo</a><ul>
-<li><a href="#constrain-verify-correct-the-three-safety-layers">Constrain, Verify, Correct: The Three Safety Layers</a></li>
-<li><a href="#workflow-vs-autonomous-choosing-the-right-pattern">Workflow vs. Autonomous: Choosing the Right Pattern</a></li>
-</ul>
-</li>
-<li><a href="#best-practices">Best Practices</a></li>
-<li><a href="#faq">FAQ</a></li>
-<li><a href="#summary">Summary</a></li>
+<li><a href="#example-an-end-to-end-mini-case">示例：一个端到端的迷你案例</a></li>
+<li><a href="#best-practices">最佳实践</a></li>
+<li><a href="#faq">常见问题</a></li>
+<li><a href="#summary">总结</a></li>
+<li><a href="#appendix">附录</a></li>
 </ul>]]>
     </summary>
-    <title>Building AI Agents: From Context to Memory</title>
-    <updated>2026-07-23T07:09:38.000Z</updated>
+    <title>从能力到智能：AI Agent 的工具、编程与评估</title>
+    <updated>2026-07-24T07:09:38.000Z</updated>
   </entry>
   <entry>
     <author>
@@ -881,55 +828,54 @@
     <author>
       <name>AI with Alex</name>
     </author>
-    <category term="Python" scheme="https://bodysuperman.github.io/categories/Python/"/>
-    <category term="AI" scheme="https://bodysuperman.github.io/categories/Python/AI/"/>
-    <category term="LangChain" scheme="https://bodysuperman.github.io/tags/LangChain/"/>
+    <category term="AI" scheme="https://bodysuperman.github.io/categories/AI/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/categories/AI/AI-Agent/"/>
     <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
     <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
-    <category term="LangChain Runtime" scheme="https://bodysuperman.github.io/tags/LangChain-Runtime/"/>
-    <category term="Middleware" scheme="https://bodysuperman.github.io/tags/Middleware/"/>
-    <category term="LLM Engineering" scheme="https://bodysuperman.github.io/tags/LLM-Engineering/"/>
-    <category term="Large Language Model" scheme="https://bodysuperman.github.io/tags/Large-Language-Model/"/>
-    <id>https://bodysuperman.github.io/2026/05/18/LangChain-Runtime-Middleware-Core-Principles-and-more/</id>
-    <link href="https://bodysuperman.github.io/2026/05/18/LangChain-Runtime-Middleware-Core-Principles-and-more/"/>
-    <published>2026-05-18T04:00:00.000Z</published>
+    <category term="Context Engineering" scheme="https://bodysuperman.github.io/tags/Context-Engineering/"/>
+    <category term="RAG" scheme="https://bodysuperman.github.io/tags/RAG/"/>
+    <category term="Memory" scheme="https://bodysuperman.github.io/tags/Memory/"/>
+    <id>https://bodysuperman.github.io/2026/06/10/Building-AI-Agents-From-Context-to-Memory/</id>
+    <link href="https://bodysuperman.github.io/2026/06/10/Building-AI-Agents-From-Context-to-Memory/"/>
+    <published>2026-06-10T07:09:38.000Z</published>
     <summary>
       <![CDATA[<ul>
 <li><a href="#introduction">Introduction</a></li>
-<li><a href="#what">What</a><ul>
-<li><a href="#what-is-runtime">What is Runtime?</a></li>
-<li><a href="#what-is-middleware">What is Middleware?</a></li>
+<li><a href="#what-is-an-ai-agent">What Is an AI Agent</a><ul>
+<li><a href="#the-core-formula-llm-context-tools">The Core Formula: LLM + Context + Tools</a></li>
+<li><a href="#the-react-loop-how-agents-actually-work">The ReAct Loop: How Agents Actually Work</a></li>
 </ul>
 </li>
-<li><a href="#why">Why</a><ul>
-<li><a href="#why-runtime-matters">Why Runtime Matters</a></li>
-<li><a href="#why-middleware-matters">Why Middleware Matters</a></li>
+<li><a href="#context-engineering-the-ceiling-of-agent-capability">Context Engineering: The Ceiling of Agent Capability</a><ul>
+<li><a href="#context-at-the-api-level-static-prefix-dynamic-trajectory">Context at the API Level: Static Prefix + Dynamic Trajectory</a></li>
+<li><a href="#kv-cache-why-prefix-stability-matters">KV Cache: Why Prefix Stability Matters</a></li>
+<li><a href="#prompt-engineering-writing-the-agents-operating-manual">Prompt Engineering: Writing the Agent’s Operating Manual</a></li>
+<li><a href="#agent-skills-load-knowledge-on-demand">Agent Skills: Load Knowledge On Demand</a></li>
+<li><a href="#agent-status-bar-from-implicit-state-to-explicit-knowledge">Agent Status Bar: From Implicit State to Explicit Knowledge</a></li>
+<li><a href="#context-compression-when-less-is-more">Context Compression: When Less Is More</a></li>
 </ul>
 </li>
-<li><a href="#how">How</a><ul>
-<li><a href="#runtime-deep-dive">Runtime Deep Dive</a><ul>
-<li><a href="#state-short-term-memory">State — Short-term Memory</a></li>
-<li><a href="#store-long-term-memory">Store — Long-term Memory</a></li>
-<li><a href="#context-runtime-context">Context — Runtime Context</a></li>
+<li><a href="#from-context-to-memory-making-agents-remember">From Context to Memory: Making Agents Remember</a><ul>
+<li><a href="#user-memory-building-a-model-of-the-user">User Memory: Building a Model of the User</a></li>
+<li><a href="#four-storage-formats-from-simple-notes-to-advanced-json-cards">Four Storage Formats: From Simple Notes to Advanced JSON Cards</a></li>
+<li><a href="#rag-giving-agents-a-knowledge-base">RAG: Giving Agents a Knowledge Base</a></li>
+<li><a href="#beyond-flat-text-structured-indexing-and-agentic-rag">Beyond Flat Text: Structured Indexing and Agentic RAG</a></li>
+<li><a href="#contextual-retrieval-fixing-chunking-at-the-root">Contextual Retrieval: Fixing Chunking at the Root</a></li>
+<li><a href="#the-two-tier-memory-architecture">The Two-Tier Memory Architecture</a></li>
 </ul>
 </li>
-<li><a href="#middleware-deep-dive">Middleware Deep Dive</a><ul>
-<li><a href="#prebuilt-middleware">Prebuilt Middleware</a><ul>
-<li><a href="#piimiddleware">PIIMiddleware</a></li>
-<li><a href="#modelfallbackmiddleware">ModelFallbackMiddleware</a></li>
-<li><a href="#humanintheloopmiddleware">HumanInTheLoopMiddleware</a></li>
-<li><a href="#approve-reject-edit">Approve, Reject, Edit</a></li>
+<li><a href="#harness-engineering-reliability-beyond-the-demo">Harness Engineering: Reliability Beyond the Demo</a><ul>
+<li><a href="#constrain-verify-correct-the-three-safety-layers">Constrain, Verify, Correct: The Three Safety Layers</a></li>
+<li><a href="#workflow-vs-autonomous-choosing-the-right-pattern">Workflow vs. Autonomous: Choosing the Right Pattern</a></li>
 </ul>
 </li>
-<li><a href="#custom-middleware">Custom Middleware</a><ul>
-<li><a href="#node-style-hooks">Node-style Hooks</a></li>
-<li><a href="#wrap-style-hooks">Wrap-style Hooks</a></li>
-<li><a href="#class-based-middleware">Class-based Middleware</a>]]>
+<li><a href="#best-practices">Best Practices</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#summary">Summary</a></li>
+</ul>]]>
     </summary>
-    <title>
-      <![CDATA[LangChain Runtime & Middleware: Core Principles and Practical Guide]]>
-    </title>
-    <updated>2026-06-03T04:00:00.000Z</updated>
+    <title>Building AI Agents: From Context to Memory</title>
+    <updated>2026-07-23T07:09:38.000Z</updated>
   </entry>
   <entry>
     <author>
@@ -981,6 +927,60 @@
 <li><a href="#class-based-middleware">基于类的中间件</a>]]>
     </summary>
     <title>LangChain 运行时与中间件：核心原则与实践指南</title>
+    <updated>2026-06-03T04:00:00.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>AI with Alex</name>
+    </author>
+    <category term="Python" scheme="https://bodysuperman.github.io/categories/Python/"/>
+    <category term="AI" scheme="https://bodysuperman.github.io/categories/Python/AI/"/>
+    <category term="LangChain" scheme="https://bodysuperman.github.io/tags/LangChain/"/>
+    <category term="AI Agent" scheme="https://bodysuperman.github.io/tags/AI-Agent/"/>
+    <category term="LLM" scheme="https://bodysuperman.github.io/tags/LLM/"/>
+    <category term="LangChain Runtime" scheme="https://bodysuperman.github.io/tags/LangChain-Runtime/"/>
+    <category term="Middleware" scheme="https://bodysuperman.github.io/tags/Middleware/"/>
+    <category term="LLM Engineering" scheme="https://bodysuperman.github.io/tags/LLM-Engineering/"/>
+    <category term="Large Language Model" scheme="https://bodysuperman.github.io/tags/Large-Language-Model/"/>
+    <id>https://bodysuperman.github.io/2026/05/18/LangChain-Runtime-Middleware-Core-Principles-and-more/</id>
+    <link href="https://bodysuperman.github.io/2026/05/18/LangChain-Runtime-Middleware-Core-Principles-and-more/"/>
+    <published>2026-05-18T04:00:00.000Z</published>
+    <summary>
+      <![CDATA[<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#what">What</a><ul>
+<li><a href="#what-is-runtime">What is Runtime?</a></li>
+<li><a href="#what-is-middleware">What is Middleware?</a></li>
+</ul>
+</li>
+<li><a href="#why">Why</a><ul>
+<li><a href="#why-runtime-matters">Why Runtime Matters</a></li>
+<li><a href="#why-middleware-matters">Why Middleware Matters</a></li>
+</ul>
+</li>
+<li><a href="#how">How</a><ul>
+<li><a href="#runtime-deep-dive">Runtime Deep Dive</a><ul>
+<li><a href="#state-short-term-memory">State — Short-term Memory</a></li>
+<li><a href="#store-long-term-memory">Store — Long-term Memory</a></li>
+<li><a href="#context-runtime-context">Context — Runtime Context</a></li>
+</ul>
+</li>
+<li><a href="#middleware-deep-dive">Middleware Deep Dive</a><ul>
+<li><a href="#prebuilt-middleware">Prebuilt Middleware</a><ul>
+<li><a href="#piimiddleware">PIIMiddleware</a></li>
+<li><a href="#modelfallbackmiddleware">ModelFallbackMiddleware</a></li>
+<li><a href="#humanintheloopmiddleware">HumanInTheLoopMiddleware</a></li>
+<li><a href="#approve-reject-edit">Approve, Reject, Edit</a></li>
+</ul>
+</li>
+<li><a href="#custom-middleware">Custom Middleware</a><ul>
+<li><a href="#node-style-hooks">Node-style Hooks</a></li>
+<li><a href="#wrap-style-hooks">Wrap-style Hooks</a></li>
+<li><a href="#class-based-middleware">Class-based Middleware</a>]]>
+    </summary>
+    <title>
+      <![CDATA[LangChain Runtime & Middleware: Core Principles and Practical Guide]]>
+    </title>
     <updated>2026-06-03T04:00:00.000Z</updated>
   </entry>
   <entry>
